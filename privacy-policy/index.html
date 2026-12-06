@@ -79,7 +79,8 @@
       </div>
 
       <div class="tier-right">
-        <a class="subscribe-btn sign-in-btn">Sign In</a>
+        <a href="../support-us/" class="nav-support-link">Support Us</a>
+        <a href="/auth/" class="sign-in-btn">Sign In</a>
       </div>
 
       <!-- Mobile Elements -->
@@ -101,7 +102,7 @@
       <a href="../essays/">Essays</a>
       <a href="../poems/">Poems</a>
       <a href="../fiction/">Fiction</a>
-      <a class="mobile-subscribe-btn mobile-sign-in-btn">Sign In</a>
+      <a href="/auth/" class="mobile-sign-in-btn">Sign In</a>
   </div>
 
   <main>
@@ -141,18 +142,11 @@
             <h3>When You Subscribe to Email Dispatches</h3>
             <p>When you join our subscriber circle, we collect your email address and name to deliver publication letters, new essays, verses, and editorial announcements. Dispatches originate from <code>letters@dendrafolio.com</code>. You maintain complete autonomy over your communication preferences, which can be updated or paused at any time via the preference link included in every email.</p>
 
-            <h3>When You Create a Reader Account (Planned Future Capability)</h3>
-            <p>Dendra Folio plans to introduce optional authenticated reader accounts to support an enhanced reading sanctuary. When launched, we will collect your email address, securely hashed authentication credentials, unique account identifier, creation timestamp, and active session tokens. <em>Please note: Account registration is not yet active on the live website; no user profile credentials are currently collected or stored.</em></p>
+            <h3>When You Create a Reader Account</h3>
+            <p>Dendra Folio provides optional authenticated reader accounts as the initial foundation of our Reader Sanctuary. When you register or sign in, we collect your name (as entered during registration), email address, securely hashed authentication credentials, unique account identifier, creation timestamp, and active session tokens.</p>
 
-            <h3>When You Use Your Personal Library (Planned Synchronization)</h3>
-            <p>Our upcoming platform features will allow authenticated readers to synchronize their reading sanctuary across devices (bookmarks, reading progress percentages, saved quotes, and private margin notes). On the current live website, the reading progress bar operates dynamically in your active browser session without storing persistent cookies or local storage tracking data.</p>
-            <p>When authenticated library synchronization is activated in the future, the platform will store:</p>
-            <ul>
-              <li><strong>Bookmarks:</strong> Saved essays, verses, and tales for rapid retrieval.</li>
-              <li><strong>Reading Progress:</strong> Percentage-based scroll coordinates so you can resume exactly where you paused across desktop and mobile devices.</li>
-              <li><strong>Saved Quotations:</strong> Passages and lines you deliberately highlight and save to your private collection.</li>
-              <li><strong>Private Reader Notes:</strong> Personal annotations, margin reflections, and study notes attached to published works.</li>
-            </ul>
+            <h3>Personal Library Features (Under Construction)</h3>
+            <p>Future updates are planned to allow authenticated readers to synchronize bookmarks, reading progress percentages, saved quotes, and private margin notes. These features remain under construction and are not currently active or stored on the live website. The reading progress bar operates dynamically in your active browser session without storing persistent reading-history data.</p>
 
             <h3>When You Submit Work for Publication</h3>
             <p>If you submit manuscripts for editorial review, we process your legal name, chosen byline, email address, biographical note, submitted manuscript files, editorial correspondence, submission evaluation status, and signed contributor agreements.</p>
@@ -180,7 +174,7 @@
               <li><strong>Hosting & Edge Delivery:</strong> <strong>GitHub Pages</strong> provides static asset delivery, content caching, and server infrastructure security.</li>
               <li><strong>Email Hosting & Correspondence:</strong> <strong>Zoho Mail</strong> securely hosts Dendra Folio's domain email mailboxes and processes correspondence sent to our contact addresses (including <code>hello@dendrafolio.com</code>, <code>editor@dendrafolio.com</code>, <code>submissions@dendrafolio.com</code>, <code>support@dendrafolio.com</code>, and <code>privacy@dendrafolio.com</code>).</li>
               <li><strong>Newsletter Management & Delivery:</strong> <strong>EmailOctopus</strong> manages subscriber lists, communication preferences, and email campaign delivery. Publication letters and updates dispatched through EmailOctopus originate from <code>letters@dendrafolio.com</code>.</li>
-              <li><strong>Database & Authentication (Planned):</strong> <strong>Supabase</strong> is our designated cloud infrastructure for upcoming reader authentication, profiles, and synchronized library features. Because user accounts are not yet active on the live site, Supabase does not currently collect, process, or store reader data.</li>
+              <li><strong>Database &amp; Authentication (Authentication Active; Library Features Under Construction):</strong> <strong>Supabase</strong> hosts our reader authentication and active session tokens. Personal library tables (bookmarks, reading progress, saved quotes, and notes) are under construction and are not yet active or storing reader library data.</li>
             </ul>
             <p>Each service provider processes personal data strictly as a data processor pursuant to standard service agreements and confidentiality standards. Because cloud service providers operate globally, data may be processed on secure servers located outside India, subject to applicable data transfer standards.</p>
 
@@ -193,7 +187,7 @@
             <h2>5. Cookies & Local Browser Storage</h2>
             <p>Dendra Folio is built with aesthetic restraint and deep digital privacy:</p>
             <ul>
-              <li><strong>No Client Tracking:</strong> The current live website does not set tracking cookies or persistent local browser storage tokens. When authenticated reader accounts launch in the future, modern browser storage or session tokens will be used strictly to authenticate sessions and preserve personal reading settings.</li>
+              <li><strong>Strictly Necessary Session Storage:</strong> Authenticated reader sessions store authentication tokens in browser local storage strictly to keep your session signed in and allow navigation across pages. Signed-out visitors do not receive persistent authentication storage.</li>
               <li><strong>Zero Advertising or Third-Party Tracking:</strong> We do <strong>not</strong> use advertising cookies, cross-site trackers, behavioral profiling scripts, or social media tracking pixels.</li>
             </ul>
             <p>You can browse the entire publication with complete anonymity. We do not track your reading habits across the web or profile your literary interests.</p>
@@ -205,7 +199,7 @@
             <ul>
               <li><strong>Email Management:</strong> Every email dispatched includes a direct unsubscribe mechanism allowing you to update your preferences or unsubscribe entirely.</li>
               <li><strong>Subscriber Removal:</strong> You may request complete erasure of your email address from our subscriber records at any time by contacting our Privacy Desk (<a href="mailto:privacy@dendrafolio.com">privacy@dendrafolio.com</a>).</li>
-              <li><strong>Future Account & Library Deletion:</strong> When reader accounts launch, self-service account controls will be provided to permanently and irreversibly purge profile credentials and personal libraries.</li>
+              <li><strong>Account Deletion:</strong> Self-service account deletion in your account settings permanently erases your Supabase authentication account. Newsletter subscriptions through EmailOctopus are currently managed separately; deleting your reader account does not automatically unsubscribe you from EmailOctopus dispatches, which must be unsubscribed via any dispatch email or by contacting <a href="mailto:privacy@dendrafolio.com">privacy@dendrafolio.com</a>.</li>
             </ul>
             <p>We retain only minimal contributor rights records strictly necessary to satisfy legal licensing requirements and archival attribution.</p>
           </section>
@@ -254,58 +248,41 @@
       </article>
     </div>
   </main>
-
-  <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
     <footer id="footer" class="footer-grid-layout">
-      <div class="footer-grid-container">
-        
-        <!-- Left: The Dispatch -->
-        <div class="footer-catch">
-          <p>Step inside. I'll leave my new words directly on your desk.</p>
-          <form class="footer-subscribe-form" data-action="https://eocampaign1.com/form/a530cd3a-1aba-11f1-a0cc-abf3cee050cb" method="POST" target="hidden_iframe">
-            <input type="text" name="b_name" class="bot-trap" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px; opacity:0; z-index:-1;">
-            <div class="footer-form-inputs">
-              <div class="footer-name-row">
-                <input type="text" name="field_1" placeholder="First Name..." aria-label="First Name" autocomplete="given-name" required>
-                <input type="text" name="field_2" placeholder="Last Name..." aria-label="Last Name" autocomplete="family-name">
-              </div>
-              <div class="footer-email-row">
-                <input type="email" name="field_0" placeholder="Your email address..." aria-label="Email Address" autocomplete="email" required>
-                <button type="submit">Sign In <span class="btn-arrow">&rarr;</span></button>
-              </div>
-            </div>
-          </form>
-          <div class="footer-success-message" style="display: none;">
-            <p>"The door is unlocked. A seat is saved for you."</p>
-          </div>
+      <!-- Crown Header: The Sanctuary & Quote -->
+      <div class="footer-crown">
+        <span class="footer-crown-eyebrow">✦ The Sanctuary</span>
+        <p class="footer-crown-quote">"Silence is the first threshold of wisdom."</p>
+        <div class="footer-crown-divider" aria-hidden="true">
+          <span class="crown-line"></span>
+          <span class="crown-emblem">✦</span>
+          <span class="crown-line"></span>
+        </div>
+      </div>
+
+      <!-- Tier 1: Two-Wing Directory Split -->
+      <div class="footer-c-directory">
+        <!-- Left Wing: Reader Sanctuary Links -->
+        <div class="footer-c-wing left">
+          <ul class="footer-sanctuary-links">
+            <li><a href="/auth/"><span>✦</span> Reader Account &amp; Library</a></li>
+            <li><a href="../#dispatchNavCard"><span>✦</span> Join Newsletter &amp; Dispatch</a></li>
+            <li><a href="../support-us/"><span>✦</span> Patron Circle &amp; Support</a></li>
+            <li><a href="../write-for-us/"><span>✦</span> Submissions &amp; Pitches</a></li>
+          </ul>
         </div>
 
-        <!-- Center: Quote, Copyright, Legal Links -->
-        <div class="footer-center">
-          <p class="footer-quote">"The ultimate goal is to be free."</p>
-          <p class="copyright">© 2026 Dendra Folio. All rights reserved.</p>
-          <div class="footer-legal-links">
-            <a href="../editorial-policy/">Editorial Policy</a>
-            <span class="legal-dot">·</span>
-            <a href="../ai-policy/">AI Policy</a>
-            <span class="legal-dot">·</span>
-            <a href="../privacy-policy/">Privacy Policy</a>
-            <span class="legal-dot">·</span>
-            <a href="../terms-of-use/">Terms of Use</a>
-          </div>
-        </div>
+        <!-- Vertical Celestial Divider -->
+        <div class="footer-c-divider" aria-hidden="true"></div>
 
-        <!-- Right: Navigation Rows & Socials -->
-        <div class="footer-right">
+        <!-- Right Wing: The Folio Archive & Socials -->
+        <div class="footer-c-wing right">
           <div class="footer-nav-row">
             <a href="../essays/">Essays</a>
             <span class="nav-dot">·</span>
             <a href="../poems/">Poems</a>
             <span class="nav-dot">·</span>
             <a href="../fiction/">Fiction</a>
-          </div>
-          <div class="footer-nav-row footer-nav-secondary">
-            <a href="../support-us/">Support Us</a>
             <span class="nav-dot">·</span>
             <a href="../about/">About</a>
           </div>
@@ -316,10 +293,28 @@
             <a href="mailto:hello@dendrafolio.com" target="_blank" rel="noopener noreferrer" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
           </div>
         </div>
+      </div>
 
+      <!-- Hairline Baseline Divider -->
+      <div class="footer-c-baseline-divider" aria-hidden="true"></div>
+
+      <!-- Tier 2: Legal Baseline Row (Centered Stack) -->
+      <div class="footer-c-baseline">
+        <p class="copyright">© 2026 Dendra Folio. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../editorial-policy/">Editorial Policy</a>
+          <span class="legal-dot">·</span>
+          <a href="../ai-policy/">AI Policy</a>
+          <span class="legal-dot">·</span>
+          <a href="../privacy-policy/" class="active">Privacy Policy</a>
+          <span class="legal-dot">·</span>
+          <a href="../terms-of-use/">Terms of Use</a>
+        </div>
       </div>
     </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
   <script src="../script.js"></script>
 </body>
 </html>

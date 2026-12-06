@@ -79,7 +79,8 @@
       </div>
 
       <div class="tier-right">
-        <a class="subscribe-btn sign-in-btn">Sign In</a>
+        <a href="../support-us/" class="nav-support-link">Support Us</a>
+        <a href="/auth/" class="sign-in-btn">Sign In</a>
       </div>
 
       <!-- Mobile Elements -->
@@ -101,7 +102,7 @@
       <a href="../essays/">Essays</a>
       <a href="../poems/">Poems</a>
       <a href="../fiction/">Fiction</a>
-      <a class="mobile-subscribe-btn mobile-sign-in-btn">Sign In</a>
+      <a href="/auth/" class="mobile-sign-in-btn">Sign In</a>
   </div>
 
   <main>
@@ -154,14 +155,14 @@
           </section>
 
           <section class="policy-section">
-            <h2>4. Reader Accounts & Personal Libraries (Planned Future Capabilities)</h2>
-            <p>Dendra Folio plans to introduce optional authenticated reader accounts to support an intimate reading experience—including bookmarks, reading progress synchronization, saved quotes, and private study notes. <em>Please note: Account registration is not yet active on the live website; no user profile credentials are currently collected or stored.</em></p>
-            <p>When reader accounts are launched, the following terms will govern their use:</p>
+            <h2>4. Reader Accounts & Email Dispatches</h2>
+            <p>Dendra Folio offers optional authenticated reader accounts as the foundation of our Reader Sanctuary. Account registration, sign-in, password management, and self-service account deletion are active; personal library features—including bookmarks, reading progress synchronization, saved quotes, private study notes, and in-account email preference controls—remain under construction and are not yet active.</p>
+            <p>The following terms govern reader accounts and dispatches:</p>
             <ul>
-              <li>You agree to provide true and accurate credentials and maintain the strict confidentiality of your authentication details.</li>
-              <li>You are solely responsible for all actions conducted through your authenticated reader session.</li>
-              <li>You agree not to share your account, probe database security, reverse engineer platform systems, or utilize personal notes fields to store malicious payloads or violate third-party rights.</li>
-              <li>You will be able to delete your account at any time in accordance with our <a href="../privacy-policy/">Privacy Policy</a>. We reserve the right to suspend or terminate accounts that breach platform security or acceptable conduct.</li>
+              <li><strong>Account Credentials:</strong> You agree to provide true and accurate credentials and maintain the strict confidentiality of your authentication details. You are responsible for all actions conducted through your authenticated reader session.</li>
+              <li><strong>Email Dispatches & Preferences:</strong> By subscribing to the <em>Dendra Dispatch</em> via our newsletter form, you consent to receive periodic literary letters, contemplative excerpts, and editorial updates. You maintain complete autonomy over your subscriptions and may modify your preferences or unsubscribe at any time via the link included in any email dispatch (in-account preference controls remain under construction).</li>
+              <li><strong>Acceptable Conduct:</strong> You agree not to probe database security, reverse engineer platform systems, or utilize any future personal library features to store malicious payloads or violate third-party rights.</li>
+              <li><strong>Account Deletion:</strong> You may permanently delete your reader authentication account at any time through your account settings in accordance with our <a href="../privacy-policy/">Privacy Policy</a>. Deleting your reader account removes your Supabase authentication account only and does not unsubscribe you from separately managed EmailOctopus newsletter dispatches. We reserve the right to suspend or terminate accounts that breach platform security or acceptable conduct.</li>
             </ul>
           </section>
 
@@ -218,58 +219,41 @@
       </article>
     </div>
   </main>
-
-  <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
     <footer id="footer" class="footer-grid-layout">
-      <div class="footer-grid-container">
-        
-        <!-- Left: The Dispatch -->
-        <div class="footer-catch">
-          <p>Step inside. I'll leave my new words directly on your desk.</p>
-          <form class="footer-subscribe-form" data-action="https://eocampaign1.com/form/a530cd3a-1aba-11f1-a0cc-abf3cee050cb" method="POST" target="hidden_iframe">
-            <input type="text" name="b_name" class="bot-trap" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px; opacity:0; z-index:-1;">
-            <div class="footer-form-inputs">
-              <div class="footer-name-row">
-                <input type="text" name="field_1" placeholder="First Name..." aria-label="First Name" autocomplete="given-name" required>
-                <input type="text" name="field_2" placeholder="Last Name..." aria-label="Last Name" autocomplete="family-name">
-              </div>
-              <div class="footer-email-row">
-                <input type="email" name="field_0" placeholder="Your email address..." aria-label="Email Address" autocomplete="email" required>
-                <button type="submit">Sign In <span class="btn-arrow">&rarr;</span></button>
-              </div>
-            </div>
-          </form>
-          <div class="footer-success-message" style="display: none;">
-            <p>"The door is unlocked. A seat is saved for you."</p>
-          </div>
+      <!-- Crown Header: The Sanctuary & Quote -->
+      <div class="footer-crown">
+        <span class="footer-crown-eyebrow">✦ The Sanctuary</span>
+        <p class="footer-crown-quote">"Silence is the first threshold of wisdom."</p>
+        <div class="footer-crown-divider" aria-hidden="true">
+          <span class="crown-line"></span>
+          <span class="crown-emblem">✦</span>
+          <span class="crown-line"></span>
+        </div>
+      </div>
+
+      <!-- Tier 1: Two-Wing Directory Split -->
+      <div class="footer-c-directory">
+        <!-- Left Wing: Reader Sanctuary Links -->
+        <div class="footer-c-wing left">
+          <ul class="footer-sanctuary-links">
+            <li><a href="/auth/"><span>✦</span> Reader Account &amp; Library</a></li>
+            <li><a href="../#dispatchNavCard"><span>✦</span> Join Newsletter &amp; Dispatch</a></li>
+            <li><a href="../support-us/"><span>✦</span> Patron Circle &amp; Support</a></li>
+            <li><a href="../write-for-us/"><span>✦</span> Submissions &amp; Pitches</a></li>
+          </ul>
         </div>
 
-        <!-- Center: Quote, Copyright, Legal Links -->
-        <div class="footer-center">
-          <p class="footer-quote">"The ultimate goal is to be free."</p>
-          <p class="copyright">© 2026 Dendra Folio. All rights reserved.</p>
-          <div class="footer-legal-links">
-            <a href="../editorial-policy/">Editorial Policy</a>
-            <span class="legal-dot">·</span>
-            <a href="../ai-policy/">AI Policy</a>
-            <span class="legal-dot">·</span>
-            <a href="../privacy-policy/">Privacy Policy</a>
-            <span class="legal-dot">·</span>
-            <a href="../terms-of-use/">Terms of Use</a>
-          </div>
-        </div>
+        <!-- Vertical Celestial Divider -->
+        <div class="footer-c-divider" aria-hidden="true"></div>
 
-        <!-- Right: Navigation Rows & Socials -->
-        <div class="footer-right">
+        <!-- Right Wing: The Folio Archive & Socials -->
+        <div class="footer-c-wing right">
           <div class="footer-nav-row">
             <a href="../essays/">Essays</a>
             <span class="nav-dot">·</span>
             <a href="../poems/">Poems</a>
             <span class="nav-dot">·</span>
             <a href="../fiction/">Fiction</a>
-          </div>
-          <div class="footer-nav-row footer-nav-secondary">
-            <a href="../support-us/">Support Us</a>
             <span class="nav-dot">·</span>
             <a href="../about/">About</a>
           </div>
@@ -280,10 +264,28 @@
             <a href="mailto:hello@dendrafolio.com" target="_blank" rel="noopener noreferrer" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
           </div>
         </div>
+      </div>
 
+      <!-- Hairline Baseline Divider -->
+      <div class="footer-c-baseline-divider" aria-hidden="true"></div>
+
+      <!-- Tier 2: Legal Baseline Row (Centered Stack) -->
+      <div class="footer-c-baseline">
+        <p class="copyright">© 2026 Dendra Folio. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../editorial-policy/">Editorial Policy</a>
+          <span class="legal-dot">·</span>
+          <a href="../ai-policy/">AI Policy</a>
+          <span class="legal-dot">·</span>
+          <a href="../privacy-policy/">Privacy Policy</a>
+          <span class="legal-dot">·</span>
+          <a href="../terms-of-use/" class="active">Terms of Use</a>
+        </div>
       </div>
     </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
   <script src="../script.js"></script>
 </body>
 </html>

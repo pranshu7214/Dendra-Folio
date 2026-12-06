@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0f">
+  <title>Reader Sanctuary | Authentication — Dendra Folio</title>
+  <meta name="description" content="Sign in or register for reader access to Dendra Folio — an independent literary sanctuary for contemplative thought, poetry, and fiction." />
+  <meta name="author" content="Dendra Folio" />
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Reader Sanctuary | Dendra Folio">
+  <meta property="og:description" content="Sign in or register for reader access to Dendra Folio.">
+  <meta property="og:url" content="https://dendrafolio.com/auth/">
+  <meta property="og:site_name" content="Dendra Folio">
+  <meta property="og:image" content="https://dendrafolio.com/images/og-home.webp">
+
+  <link rel="canonical" href="https://dendrafolio.com/auth/" />
+  
+  <link rel="icon" type="image/png" href="../images/icons/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg" />
+  <link rel="shortcut icon" href="../images/icons/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Dendra Folio" />
+  <link rel="manifest" href="../images/icons/site.webmanifest" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- Base site styling & dedicated authentication stylesheet -->
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+
+<body class="auth-page">
+
+  <div class="space-bg"></div>
+  <div class="planet jupiter"></div>
+  <script>
+    (function(){
+      var j = document.querySelector(".planet.jupiter");
+      if (!j || window.innerWidth < 901) return;
+      var w = window.innerWidth, h = window.innerHeight;
+      var eh = Math.min(h, Math.max(w * 0.72, 720));
+      var sf = Math.min(Math.max(w / 1400, 0.72), 1.15);
+      var endX = w - 225 + (0.20 * 450 * 0.75 * sf);
+      var t = (1 - Math.cos(2 * Math.PI * ((Date.now() % 9000000) / 9000000))) / 2;
+      var mt = 1 - t;
+      var x = mt * mt * (-180 * sf) + 2 * mt * t * (w * 0.48) + t * t * endX;
+      var y = mt * mt * (eh * 0.12) + 2 * mt * t * (eh * 0.70) + t * t * (eh * 0.32);
+      var rot = ((Date.now() % 1800000) / 1800000) * 360;
+      j.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) rotate(" + rot.toFixed(2) + "deg) scale(" + (0.85 * sf).toFixed(2) + ")";
+      j.style.opacity = "0.26";
+    })();
+  </script>
+
+  <!-- Ribbon Concept C Masthead -->
+  <header class="ribbon concept-c">
+    <div class="masthead-tier">
+      <div class="tier-left">
+        <a href="/" aria-label="Home" class="home-icon">
+          <i class="fa-solid fa-house"></i>
+        </a>
+      </div>
+
+      <div class="tier-center nav-logo">
+        <a href="/" aria-label="Dendra Folio Home">
+          <img src="../images/final-logo-nav.png" alt="Dendra Folio Logo" draggable="false">
+          <span class="masthead-brand">Dendra Folio</span>
+        </a>
+      </div>
+
+      <div class="tier-right">
+        <a href="../support-us/" class="nav-support-link">Support Us</a>
+        <a href="/auth/" class="sign-in-btn">Sign In</a>
+      </div>
+
+      <!-- Mobile Elements -->
+      <a href="/" class="mobile-home-icon"><i class="fa-solid fa-house"></i></a>
+      <div class="menu-toggle" role="button" aria-label="Toggle Navigation" tabindex="0"><i class="fa-solid fa-bars"></i></div>
+    </div>
+
+    <nav class="directory-tier desktop-only">
+      <a href="../essays/">Essays</a>
+      <span class="tier-dot">·</span>
+      <a href="../poems/">Poems</a>
+      <span class="tier-dot">·</span>
+      <a href="../fiction/">Fiction</a>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-nav-overlay">
+      <a href="/">Home</a>
+      <a href="../essays/">Essays</a>
+      <a href="../poems/">Poems</a>
+      <a href="../fiction/">Fiction</a>
+      <a href="/auth/" class="mobile-sign-in-btn">Sign In</a>
+  </div>
+
+  <main class="auth-main-wrapper">
+    <div class="auth-card-container">
+      <div class="auth-card">
+
+        <!-- Notification Banner Area -->
+        <div id="authAlert" class="auth-alert" role="alert" aria-live="polite" style="display: none;"></div>
+
+        <!-- Segmented Navigation Tabs (Sign In / Create Account) -->
+        <nav class="auth-tabs" id="authTabs" aria-label="Authentication Options">
+          <button type="button" class="auth-tab-btn active" id="tabSignIn" data-target="viewSignIn">Sign In</button>
+          <button type="button" class="auth-tab-btn" id="tabSignUp" data-target="viewSignUp">Create Account</button>
+        </nav>
+
+        <!-- VIEW 1: SIGN IN (PASSWORD) -->
+        <section id="viewSignIn" class="auth-view" aria-labelledby="signinTitle">
+          <div class="auth-header">
+            <h1 class="auth-title" id="signinTitle">Welcome Back</h1>
+            <p class="auth-subtitle">Welcome back to your reading sanctuary.</p>
+          </div>
+
+          <form id="signinForm" class="auth-form" novalidate>
+            <div class="auth-field">
+              <label for="signinEmail">Email Address</label>
+              <input type="email" id="signinEmail" name="email" required autocomplete="email" placeholder="reader@example.com">
+            </div>
+
+            <div class="auth-field">
+              <label for="signinPassword">Password</label>
+              <div class="password-wrapper">
+                <input type="password" id="signinPassword" name="password" required autocomplete="current-password" placeholder="••••••••">
+                <button type="button" class="toggle-password-btn" data-input="signinPassword" aria-label="Toggle password visibility">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="auth-inline-actions">
+              <button type="button" class="auth-link" id="linkToForgot">Forgot your password?</button>
+            </div>
+
+            <button type="submit" class="auth-submit-btn" id="signinSubmitBtn">
+              <span>Sign In</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+
+          <div class="auth-card-footer">
+            <button type="button" class="auth-text-btn auth-magic-prompt" id="linkToMagic">
+              <i class="fa-regular fa-paper-plane"></i>
+              <span>Sign in with a link</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- VIEW 2: CREATE ACCOUNT (REGISTRATION) -->
+        <section id="viewSignUp" class="auth-view" style="display: none;" aria-labelledby="signupTitle">
+          <div class="auth-header">
+            <h1 class="auth-title" id="signupTitle">Create Reader Account</h1>
+            <p class="auth-subtitle">A quiet sanctuary for contemplative essays, poetry, and slow thought.</p>
+          </div>
+
+          <form id="signupForm" class="auth-form" novalidate>
+            <div class="auth-field-row">
+              <div class="auth-field">
+                <label for="signupFirstName">First Name <span class="auth-required-asterisk">*</span></label>
+                <input type="text" id="signupFirstName" name="firstName" required autocomplete="given-name" placeholder="First name">
+              </div>
+              <div class="auth-field">
+                <label for="signupLastName">Last Name <span class="auth-required-asterisk">*</span></label>
+                <input type="text" id="signupLastName" name="lastName" required autocomplete="family-name" placeholder="Last name">
+              </div>
+            </div>
+
+            <div class="auth-field">
+              <label for="signupEmail">Email Address <span class="auth-required-asterisk">*</span></label>
+              <input type="email" id="signupEmail" name="email" required autocomplete="email" placeholder="reader@example.com">
+            </div>
+
+            <div class="auth-field">
+              <label for="signupPassword">Password <span class="auth-required-asterisk">*</span></label>
+              <div class="password-wrapper">
+                <input type="password" id="signupPassword" name="password" required autocomplete="new-password" placeholder="8+ chars (upper, lower, number, symbol)">
+                <button type="button" class="toggle-password-btn" data-input="signupPassword" aria-label="Toggle password visibility">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+              <p class="auth-field-hint">Must be at least 8 characters and include uppercase, lowercase, a number, and a symbol.</p>
+            </div>
+
+            <div class="auth-field">
+              <label for="signupConfirmPassword">Confirm Password <span class="auth-required-asterisk">*</span></label>
+              <div class="password-wrapper">
+                <input type="password" id="signupConfirmPassword" name="confirmPassword" required autocomplete="new-password" placeholder="Re-enter password">
+                <button type="button" class="toggle-password-btn" data-input="signupConfirmPassword" aria-label="Toggle password visibility">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+              <p class="auth-field-error" id="signupConfirmError" style="display: none;" role="alert"></p>
+            </div>
+
+            <div class="auth-checkbox-group">
+              <label class="auth-checkbox-label">
+                <input type="checkbox" id="signupTerms" required>
+                <span>I agree to the <a href="../terms-of-use/" target="_blank">Terms of Use</a> and <a href="../privacy-policy/" target="_blank">Privacy Policy</a>.<span class="auth-required-asterisk">*</span></span>
+              </label>
+            </div>
+
+            <button type="submit" class="auth-submit-btn" id="signupSubmitBtn">
+              <span>Create Account</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+
+          <div class="auth-card-footer">
+            <span class="auth-footer-prompt">Already have an account? </span>
+            <button type="button" class="auth-text-btn" id="linkToSigninFromSignup">Sign In</button>
+          </div>
+        </section>
+
+        <!-- VIEW 3: MAGIC LINK (PASSWORDLESS) -->
+        <section id="viewMagic" class="auth-view" style="display: none;" aria-labelledby="magicTitle">
+          <div class="auth-header">
+            <h1 class="auth-title" id="magicTitle">Sign In with a Link</h1>
+            <p class="auth-subtitle">Receive a secure sign-in link directly in your inbox.</p>
+          </div>
+
+          <form id="magicForm" class="auth-form" novalidate>
+            <div class="auth-field">
+              <label for="magicEmail">Email Address</label>
+              <input type="email" id="magicEmail" name="email" required autocomplete="email" placeholder="reader@example.com">
+            </div>
+
+            <button type="submit" class="auth-submit-btn" id="magicSubmitBtn">
+              <span>Send Link</span>
+              <i class="fa-regular fa-envelope"></i>
+            </button>
+          </form>
+
+          <div class="auth-card-footer">
+            <button type="button" class="auth-text-btn" id="linkToSigninFromMagic">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Back to password sign-in</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- VIEW 4: FORGOT PASSWORD (REQUEST RECOVERY) -->
+        <section id="viewForgot" class="auth-view" style="display: none;" aria-labelledby="forgotTitle">
+          <div class="auth-header">
+            <h1 class="auth-title" id="forgotTitle">Reset Your Password</h1>
+            <p class="auth-subtitle">Enter your email address to receive a password reset link.</p>
+          </div>
+
+          <form id="forgotForm" class="auth-form" novalidate>
+            <div class="auth-field">
+              <label for="forgotEmail">Email Address</label>
+              <input type="email" id="forgotEmail" name="email" required autocomplete="email" placeholder="reader@example.com">
+            </div>
+
+            <button type="submit" class="auth-submit-btn" id="forgotSubmitBtn">
+              <span>Send Reset Link</span>
+              <i class="fa-solid fa-arrow-rotate-right"></i>
+            </button>
+          </form>
+
+          <div class="auth-card-footer">
+            <span>Remembered your password? </span>
+            <button type="button" class="auth-text-btn" id="linkToSigninFromForgot">Back to Sign In</button>
+          </div>
+        </section>
+
+        <!-- VIEW 5: SET NEW PASSWORD (RECOVERY CALLBACK) -->
+        <section id="viewReset" class="auth-view" style="display: none;" aria-labelledby="resetTitle">
+          <div class="auth-header">
+            <h1 class="auth-title" id="resetTitle">Set New Password</h1>
+            <p class="auth-subtitle">Please choose a new password for your account.</p>
+          </div>
+
+          <form id="resetForm" class="auth-form" novalidate>
+            <div class="auth-field">
+              <label for="resetPassword">New Password</label>
+              <div class="password-wrapper">
+                <input type="password" id="resetPassword" name="password" required autocomplete="new-password" placeholder="8+ chars (upper, lower, number, symbol)">
+                <button type="button" class="toggle-password-btn" data-input="resetPassword" aria-label="Toggle password visibility">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+              <p class="auth-field-hint">Must be at least 8 characters and include uppercase, lowercase, a number, and a symbol.</p>
+            </div>
+
+            <div class="auth-field">
+              <label for="resetConfirmPassword">Confirm New Password</label>
+              <div class="password-wrapper">
+                <input type="password" id="resetConfirmPassword" name="confirmPassword" required autocomplete="new-password" placeholder="Re-enter new password">
+                <button type="button" class="toggle-password-btn" data-input="resetConfirmPassword" aria-label="Toggle password visibility">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="auth-submit-btn" id="resetSubmitBtn">
+              <span>Update Password</span>
+              <i class="fa-solid fa-check"></i>
+            </button>
+          </form>
+        </section>
+
+        <!-- VIEW 6: CONFIRMATION / ACTION SENT -->
+        <section id="viewConfirmationSent" class="auth-view" style="display: none;" aria-labelledby="confirmSentTitle">
+          <div class="auth-header">
+            <div class="auth-user-avatar">
+              <i class="fa-regular fa-paper-plane"></i>
+            </div>
+            <h1 class="auth-title" id="confirmSentTitle">Check Your Inbox</h1>
+            <p class="auth-subtitle" id="confirmSentDescription">We have sent a verification link to your email address.</p>
+          </div>
+
+          <div class="auth-session-box">
+            <p style="margin: 0; color: #c7cbd3; font-size: 0.95rem; line-height: 1.65;">
+              Please open the link to confirm your account and activate your reader access. Once confirmed, you can return here to sign in.
+            </p>
+          </div>
+
+          <!-- Resend Confirmation Control (Signup flow only) -->
+          <div id="resendSignupSection" class="auth-resend-box" style="display: none;">
+            <p id="resendFeedback" class="auth-resend-feedback" style="display: none;" role="status"></p>
+            <button type="button" class="auth-resend-btn" id="btnResendConfirmation">
+              <i class="fa-solid fa-arrow-rotate-right"></i> <span>Resend confirmation email</span>
+            </button>
+          </div>
+
+          <button type="button" class="auth-secondary-btn" id="confirmSentToSignin">
+            <i class="fa-solid fa-arrow-left"></i> Return to Sign In
+          </button>
+        </section>
+
+        <!-- VIEW 7: AUTHENTICATED READER SESSION -->
+        <section id="viewAuthenticated" class="auth-view" style="display: none;" aria-labelledby="accountTitle">
+          <div class="auth-header">
+            <h1 class="auth-title" id="accountTitle">Reader Sanctuary</h1>
+            <p class="auth-subtitle">Your reader account is active. Bookmarks, reading progress, saved quotes, personal notes, and synced email preferences are still under construction.</p>
+          </div>
+
+          <div class="auth-session-box">
+            <div class="auth-user-avatar">
+              <i class="fa-solid fa-feather-pointed"></i>
+            </div>
+            <div class="auth-user-name" id="authenticatedUserName">Reader</div>
+            <div class="auth-user-email" id="authenticatedUserEmail">—</div>
+            <div class="auth-user-status">Verified Reader Account</div>
+          </div>
+
+          <!-- Literary Navigation Grid -->
+          <div class="auth-forest-grid">
+            <a href="/" class="auth-forest-card" aria-label="Explore the Folio">
+              <i class="fa-solid fa-house auth-forest-icon"></i>
+              <span class="auth-forest-title">Explore the Folio</span>
+              <span class="auth-forest-desc">Return to the main publication.</span>
+            </a>
+
+            <a href="../essays/" class="auth-forest-card" aria-label="Read an Essay">
+              <i class="fa-solid fa-feather-pointed auth-forest-icon"></i>
+              <span class="auth-forest-title">Read an Essay</span>
+              <span class="auth-forest-desc">Contemplative long-form essays.</span>
+            </a>
+
+            <a href="../fiction/" class="auth-forest-card" aria-label="Take a Book">
+              <i class="fa-solid fa-book-open auth-forest-icon"></i>
+              <span class="auth-forest-title">Take a Book</span>
+              <span class="auth-forest-desc">Stories and serialized fiction.</span>
+            </a>
+
+            <a href="../poems/" class="auth-forest-card" aria-label="Read Poetry">
+              <i class="fa-solid fa-wind auth-forest-icon"></i>
+              <span class="auth-forest-title">Read Poetry</span>
+              <span class="auth-forest-desc">Selected verses and poems.</span>
+            </a>
+          </div>
+
+          <!-- Sanctuary Action Links -->
+          <div class="auth-sanctuary-actions">
+            <button type="button" class="auth-secondary-btn" id="btnToSettings">
+              <i class="fa-solid fa-sliders"></i> Settings
+            </button>
+            <button type="button" class="auth-secondary-btn" id="btnSignOut">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+            </button>
+          </div>
+        </section>
+
+        <!-- VIEW 8: READER SETTINGS (MENU HUB) -->
+        <section id="viewSettings" class="auth-view" style="display: none;" aria-labelledby="settingsTitle">
+          <div class="auth-header">
+            <h1 class="auth-title" id="settingsTitle">Reader Settings</h1>
+            <p class="auth-subtitle">Manage your account and reading preferences.</p>
+          </div>
+
+          <div class="auth-settings-menu">
+            <!-- Option 1: Email Preferences -->
+            <button type="button" class="auth-settings-item" id="btnSettingsEmail">
+              <div class="auth-settings-item-left">
+                <div class="auth-settings-icon-box">
+                  <i class="fa-regular fa-envelope-open"></i>
+                </div>
+                <div class="auth-settings-item-text">
+                  <span class="auth-settings-item-title">Email Preferences</span>
+                  <span class="auth-settings-item-desc">Under construction — managed via dispatch emails</span>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right auth-settings-chevron"></i>
+            </button>
+
+            <!-- Option 2: Change Password -->
+            <button type="button" class="auth-settings-item" id="btnSettingsPassword">
+              <div class="auth-settings-item-left">
+                <div class="auth-settings-icon-box">
+                  <i class="fa-solid fa-key"></i>
+                </div>
+                <div class="auth-settings-item-text">
+                  <span class="auth-settings-item-title">Change Password</span>
+                  <span class="auth-settings-item-desc">Update your passphrase with current key confirmation</span>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right auth-settings-chevron"></i>
+            </button>
+
+            <!-- Option 3: Sign Out -->
+            <button type="button" class="auth-settings-item" id="btnSettingsSignOut">
+              <div class="auth-settings-item-left">
+                <div class="auth-settings-icon-box">
+                  <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </div>
+                <div class="auth-settings-item-text">
+                  <span class="auth-settings-item-title">Sign Out</span>
+                  <span class="auth-settings-item-desc">Step out of your sanctuary session</span>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right auth-settings-chevron"></i>
+            </button>
+
+            <!-- Option 4: Delete Account -->
+            <button type="button" class="auth-settings-item danger-item" id="btnSettingsDelete">
+              <div class="auth-settings-item-left">
+                <div class="auth-settings-icon-box danger-icon">
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div class="auth-settings-item-text">
+                  <span class="auth-settings-item-title danger-text">Delete Account</span>
+                  <span class="auth-settings-item-desc">Permanently erase your seat in the grove</span>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right auth-settings-chevron"></i>
+            </button>
+          </div>
+
+          <!-- Back button to Dashboard -->
+          <div class="auth-card-footer" style="margin-top: 1.8rem;">
+            <button type="button" class="auth-text-btn" id="linkBackToDashboard">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Back to Reader Account</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- VIEW 9: SETTINGS - EMAIL PREFERENCES -->
+        <section id="viewSettingsEmail" class="auth-view" style="display: none;" aria-labelledby="settingsEmailTitle">
+          <div class="auth-header">
+            <h1 class="auth-title" id="settingsEmailTitle">Email Preferences</h1>
+            <p class="auth-subtitle">Manage slow dispatches and quiet notifications.</p>
+          </div>
+
+          <div class="auth-settings-card">
+            <div class="auth-settings-header">
+              <i class="fa-regular fa-envelope-open"></i>
+              <div>
+                <h2 class="auth-settings-title">Managed via Dispatch Emails (Under Construction)</h2>
+                <p class="auth-settings-desc">In-account email preference controls are currently under construction. Newsletter dispatches are managed separately through EmailOctopus.</p>
+              </div>
+            </div>
+            <p style="color: #cbd5e1; font-size: 0.88rem; line-height: 1.6; margin: 1rem 0 0 0;">
+              You can adjust your subscription preferences or unsubscribe at any time using the link at the bottom of any dispatch sent to your inbox.
+            </p>
+          </div>
+
+          <div class="auth-card-footer">
+            <button type="button" class="auth-text-btn btn-back-to-settings">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Back to Settings</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- VIEW 10: SETTINGS - CHANGE PASSWORD -->
+        <section id="viewSettingsPassword" class="auth-view" style="display: none;" aria-labelledby="settingsPasswordTitle">
+          <div class="auth-header">
+            <h1 class="auth-title" id="settingsPasswordTitle">Change Password</h1>
+            <p class="auth-subtitle">Confirm your current password to reserve a new secret key.</p>
+          </div>
+
+          <div class="auth-settings-card">
+            <form id="changePasswordForm" class="auth-form" novalidate>
+              <div class="auth-field">
+                <label for="currentPassword">Confirm Current Password <span class="auth-required-asterisk">*</span></label>
+                <div class="password-wrapper">
+                  <input type="password" id="currentPassword" name="currentPassword" required autocomplete="current-password" placeholder="••••••••">
+                  <button type="button" class="toggle-password-btn" data-input="currentPassword" aria-label="Toggle password visibility">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="auth-field">
+                <label for="changeNewPassword">New Password <span class="auth-required-asterisk">*</span></label>
+                <div class="password-wrapper">
+                  <input type="password" id="changeNewPassword" name="newPassword" required autocomplete="new-password" placeholder="8+ chars (upper, lower, number, symbol)">
+                  <button type="button" class="toggle-password-btn" data-input="changeNewPassword" aria-label="Toggle password visibility">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+                <p class="auth-field-hint">Must be at least 8 characters and include uppercase, lowercase, a number, and a symbol.</p>
+              </div>
+
+              <div class="auth-field">
+                <label for="changeConfirmPassword">Confirm New Password <span class="auth-required-asterisk">*</span></label>
+                <div class="password-wrapper">
+                  <input type="password" id="changeConfirmPassword" name="confirmPassword" required autocomplete="new-password" placeholder="Re-enter new password">
+                  <button type="button" class="toggle-password-btn" data-input="changeConfirmPassword" aria-label="Toggle password visibility">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+                <div id="changePasswordMismatchError" class="auth-field-error" style="display: none;" role="alert">
+                  Your passwords do not match.
+                </div>
+              </div>
+
+              <button type="submit" class="auth-submit-btn" id="btnChangePasswordSubmit" style="margin-top: 0.5rem;">
+                <span>Update Password</span>
+                <i class="fa-solid fa-check"></i>
+              </button>
+            </form>
+          </div>
+
+          <div class="auth-card-footer">
+            <button type="button" class="auth-text-btn btn-back-to-settings">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Back to Settings</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- VIEW 11: SETTINGS - DELETE ACCOUNT -->
+        <section id="viewSettingsDelete" class="auth-view" style="display: none;" aria-labelledby="settingsDeleteTitle">
+          <div class="auth-header">
+            <h1 class="auth-title" id="settingsDeleteTitle" style="color: #ffb4b4;">Delete Reader Account</h1>
+            <p class="auth-subtitle">Permanently erase your seat in Dendra Folio.</p>
+          </div>
+
+          <div class="auth-settings-card danger-zone">
+            <div class="auth-settings-header">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <div>
+                <h2 class="auth-settings-title" style="color: #ff9e9e;">Permanent Erasure</h2>
+                <p class="auth-settings-desc">This action cannot be undone. Deleting your reader account permanently removes your Supabase authentication account only and does not unsubscribe you from separately managed EmailOctopus newsletter dispatches.</p>
+              </div>
+            </div>
+
+            <div class="auth-field" style="margin-top: 1.2rem; margin-bottom: 1.4rem;">
+              <label for="deleteAccountPassword" style="color: #ffb4b4;">Confirm Current Password to Proceed <span class="auth-required-asterisk">*</span></label>
+              <div class="password-wrapper">
+                <input type="password" id="deleteAccountPassword" name="deleteAccountPassword" required autocomplete="current-password" placeholder="Enter current password">
+                <button type="button" class="toggle-password-btn" data-input="deleteAccountPassword" aria-label="Toggle password visibility">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+              <div id="deletePasswordError" class="auth-field-error" style="display: none;" role="alert">
+                Please enter your current password to confirm account deletion.
+              </div>
+            </div>
+
+            <button type="button" class="auth-danger-btn" id="btnDeleteAccountPrompt">
+              <i class="fa-solid fa-trash-can"></i>
+              <span>Permanently Delete Account</span>
+            </button>
+          </div>
+
+          <div class="auth-card-footer">
+            <button type="button" class="auth-text-btn btn-back-to-settings">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Back to Settings</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Symmetrical Site Footer -->
+    <footer id="footer" class="footer-grid-layout">
+      <!-- Crown Header: The Sanctuary & Quote -->
+      <div class="footer-crown">
+        <span class="footer-crown-eyebrow">✦ The Sanctuary</span>
+        <p class="footer-crown-quote">"Silence is the first threshold of wisdom."</p>
+        <div class="footer-crown-divider" aria-hidden="true">
+          <span class="crown-line"></span>
+          <span class="crown-emblem">✦</span>
+          <span class="crown-line"></span>
+        </div>
+      </div>
+
+      <!-- Tier 1: Two-Wing Directory Split -->
+      <div class="footer-c-directory">
+        <!-- Left Wing: Reader Sanctuary Links -->
+        <div class="footer-c-wing left">
+          <ul class="footer-sanctuary-links">
+            <li><a href="/auth/" class="active"><span>✦</span> Reader Account &amp; Library</a></li>
+            <li><a href="../#dispatchNavCard"><span>✦</span> Join Newsletter &amp; Dispatch</a></li>
+            <li><a href="../support-us/"><span>✦</span> Patron Circle &amp; Support</a></li>
+            <li><a href="../write-for-us/"><span>✦</span> Submissions &amp; Pitches</a></li>
+          </ul>
+        </div>
+
+        <!-- Vertical Celestial Divider -->
+        <div class="footer-c-divider" aria-hidden="true"></div>
+
+        <!-- Right Wing: The Folio Archive & Socials -->
+        <div class="footer-c-wing right">
+          <div class="footer-nav-row">
+            <a href="../essays/">Essays</a>
+            <span class="nav-dot">·</span>
+            <a href="../poems/">Poems</a>
+            <span class="nav-dot">·</span>
+            <a href="../fiction/">Fiction</a>
+            <span class="nav-dot">·</span>
+            <a href="../about/">About</a>
+          </div>
+          <div class="footer-socials">
+            <a href="https://instagram.com/pranshu.space/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://x.com/dendrafolio" target="_blank" rel="noopener noreferrer" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.linkedin.com/in/pranshu-gupta-7020883a8/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="mailto:hello@dendrafolio.com" target="_blank" rel="noopener noreferrer" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hairline Baseline Divider -->
+      <div class="footer-c-baseline-divider" aria-hidden="true"></div>
+
+      <!-- Tier 2: Legal Baseline Row (Centered Stack) -->
+      <div class="footer-c-baseline">
+        <p class="copyright">© 2026 Dendra Folio. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../editorial-policy/">Editorial Policy</a>
+          <span class="legal-dot">·</span>
+          <a href="../ai-policy/">AI Policy</a>
+          <span class="legal-dot">·</span>
+          <a href="../privacy-policy/">Privacy Policy</a>
+          <span class="legal-dot">·</span>
+          <a href="../terms-of-use/">Terms of Use</a>
+        </div>
+      </div>
+    </footer>
+
+  <!-- Scripts: Supabase v2 CDN, Central Client, Base Script, & Auth Logic -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../script.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

@@ -275,10 +275,34 @@ body {
   text-shadow: 0 0 12px rgba(255, 215, 0, 0.7) !important;
 }
 
-/* Sign In Button in Masthead */
-.tier-right .subscribe-btn,
+/* Sign In & Support Us in Masthead */
+.tier-right {
+  gap: 1.25rem;
+}
+
+.tier-right .nav-support-link {
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tier-right .nav-support-link:hover,
+.tier-right .nav-support-link.active {
+  color: #FFD700 !important;
+  text-shadow: 0 0 12px rgba(255, 215, 0, 0.75) !important;
+  transform: translateY(-1px);
+}
+
 .tier-right .sign-in-btn,
-.subscribe-btn, .sign-in-btn {
+.sign-in-btn {
   background: transparent;
   border: 1px solid rgba(255, 215, 0, 0.55);
   color: #FFD700 !important;
@@ -298,11 +322,17 @@ body {
   text-shadow: none !important;
 }
 
+.tier-right .sign-in-btn.authenticated,
+.sign-in-btn.authenticated {
+  border-color: rgba(255, 215, 0, 0.55);
+  color: #FFD700 !important;
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .tier-right .subscribe-btn:hover,
   .tier-right .sign-in-btn:hover,
-  .subscribe-btn:hover, 
-  .sign-in-btn:hover {
+  .sign-in-btn:hover,
+  .tier-right .sign-in-btn.authenticated:hover,
+  .sign-in-btn.authenticated:hover {
     color: #000000 !important;
     background: #ffffff !important;
     border-color: #ffffff !important;
@@ -310,6 +340,555 @@ body {
     transform: translateY(-2px);
     text-shadow: none !important;
   }
+}
+
+/* Navigation Profile Dropdown */
+.nav-profile-chevron {
+  font-size: 0.62rem;
+  margin-left: 0.45rem;
+  transition: transform 0.2s ease;
+}
+
+.sign-in-btn.authenticated:hover .nav-profile-chevron {
+  transform: translateY(1px);
+}
+
+.nav-profile-dropdown {
+  position: fixed;
+  z-index: 999999;
+  width: 250px;
+  background: rgba(8, 12, 18, 0.96);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 215, 0, 0.28);
+  border-radius: 14px;
+  padding: 1.1rem 0.85rem 0.85rem 0.85rem;
+  box-shadow: 
+    0 16px 45px rgba(0, 0, 0, 0.85),
+    0 0 25px rgba(255, 215, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-family: var(--font-main, 'Spectral', serif);
+  animation: profileMenuIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes profileMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.profile-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.4rem 0.65rem 0.4rem;
+}
+
+.profile-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 215, 0, 0.12);
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  color: #FFD700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.profile-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-name {
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-email {
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 0.76rem;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 0.2rem;
+}
+
+.profile-badge {
+  display: inline-block;
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #81C784;
+}
+
+.profile-dropdown-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 0.45rem 0;
+}
+
+.profile-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: all 0.2s ease;
+  width: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.profile-dropdown-item i {
+  font-size: 0.85rem;
+  color: #FFD700;
+  width: 16px;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.profile-dropdown-item:hover {
+  background: rgba(255, 215, 0, 0.1);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+.profile-dropdown-item:hover i {
+  transform: scale(1.15);
+}
+
+.profile-signout-btn:hover {
+  background: rgba(229, 115, 115, 0.12);
+  color: #ff9e9e;
+}
+
+.profile-signout-btn:hover i {
+  color: #ff9e9e;
+}
+
+/* =========================================
+   HOME: DUAL PORTAL SECTION (ACCOUNT & DISPATCH)
+   ========================================= */
+.home-portal-section {
+  width: calc(100% - 4.5rem);
+  max-width: 1200px;
+  margin: 3.5rem auto 1.5rem auto;
+  position: relative;
+  z-index: 2;
+}
+
+.portal-header {
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.portal-main-title {
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 2.1rem;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  margin: 0.6rem 0 0.5rem 0;
+}
+
+.portal-main-desc {
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 0.98rem;
+  color: #94a3b8;
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.portal-nav-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.8rem 1.75rem 1.6rem 1.75rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.portal-nav-card .card-title {
+  margin: 0.65rem 0 0.85rem 0;
+}
+
+.portal-vibrant-card {
+  padding: 2.2rem 2.2rem 2rem 2.2rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 215, 0, 0.24);
+  background: radial-gradient(circle at 15% 15%, rgba(255, 215, 0, 0.05) 0%, rgba(10, 14, 22, 0.85) 75%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.75);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .portal-vibrant-card:hover {
+    border-color: rgba(255, 215, 0, 0.55);
+    box-shadow: 
+      0 22px 60px rgba(0, 0, 0, 0.85),
+      0 0 35px rgba(255, 215, 0, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transform: translateY(-4px);
+  }
+
+  .portal-vibrant-card:hover .portal-icon-badge {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.35);
+  }
+}
+
+.portal-vibrant-card .portal-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  margin-bottom: 1.15rem;
+}
+
+.portal-vibrant-card .portal-icon-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 215, 0, 0.12);
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  color: #FFD700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portal-eyebrow {
+  display: block;
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FFD700;
+  margin-bottom: 0.2rem;
+}
+
+.dispatch-badge + div .portal-eyebrow {
+  color: #FFD700;
+}
+
+.portal-vibrant-title {
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.portal-vibrant-excerpt {
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 0.94rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin-bottom: 1.8rem;
+}
+
+.portal-card-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.portal-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #FFD700;
+  color: #050608 !important;
+  border: 1px solid #FFD700;
+  border-radius: 50px;
+  padding: 0.55rem 1.35rem;
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+}
+
+.portal-action-pill .btn-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .portal-vibrant-card:hover .portal-action-pill,
+  .portal-action-pill:hover {
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: 0 0 22px rgba(255, 255, 255, 0.6) !important;
+    transform: translateY(-2px);
+  }
+
+  .portal-vibrant-card:hover .portal-action-pill .btn-arrow,
+  .portal-action-pill:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+}
+
+.portal-sub-hint {
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 0.78rem;
+  color: #7d8b9e;
+  letter-spacing: 0.04em;
+}
+
+.portal-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.2rem 2rem 1.8rem 2rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 215, 0, 0.18);
+  background: rgba(10, 14, 22, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.7);
+}
+
+.portal-card:hover {
+  border-color: rgba(255, 215, 0, 0.45);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.85), 0 0 25px rgba(255, 215, 0, 0.08);
+  transform: translateY(-3px);
+}
+
+.portal-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.portal-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  color: #FFD700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.portal-card-title {
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0.2rem 0 0 0;
+}
+
+.portal-card-desc {
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 0.92rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+  margin-bottom: 1.5rem;
+}
+
+.portal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  flex: 1;
+}
+
+.portal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.portal-field label {
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.portal-field input {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  color: #ffffff;
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.portal-field input:focus {
+  outline: none;
+  border-color: #FFD700;
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.14);
+}
+
+.portal-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 0.35rem 0 0.5rem 0;
+}
+
+.portal-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  cursor: pointer;
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.portal-checkbox-label input[type="checkbox"] {
+  accent-color: #FFD700;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.portal-checkbox-label a {
+  color: #FFD700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.required-asterisk {
+  color: #FFD700;
+  font-weight: bold;
+}
+
+.portal-submit-btn {
+  background: #FFD700;
+  color: #06080d !important;
+  border: 1px solid #FFD700;
+  border-radius: 10px;
+  padding: 0.78rem 1.4rem;
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.portal-submit-btn.secondary-portal-btn {
+  background: rgba(255, 215, 0, 0.08);
+  color: #FFD700 !important;
+  border-color: rgba(255, 215, 0, 0.4);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .portal-submit-btn:hover {
+    background: #ffe34d;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    transform: translateY(-1px);
+  }
+
+  .portal-submit-btn.secondary-portal-btn:hover {
+    background: #FFD700;
+    color: #06080d !important;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  }
+}
+
+.portal-card-footer {
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 0.82rem;
+  color: #8b99ac;
+  text-align: center;
+}
+
+.portal-link {
+  color: #FFD700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 500;
+}
+
+.portal-feedback {
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  font-family: var(--font-main, 'Spectral', serif);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.portal-feedback.success {
+  background: rgba(129, 199, 132, 0.12);
+  border: 1px solid rgba(129, 199, 132, 0.4);
+  color: #a5d6a7;
+}
+
+.portal-feedback.error {
+  background: rgba(229, 115, 115, 0.12);
+  border: 1px solid rgba(229, 115, 115, 0.4);
+  color: #ff9e9e;
 }
 
 /* Scrolled Compression for Concept C */
@@ -655,16 +1234,18 @@ body {
   font-family: var(--font-main);
 }
 
-/* Museum Stage Card Hover */
-.stage-content:hover {
-    border-color: rgba(255, 215, 0, 0.7) !important;
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85), 0 0 25px rgba(255, 215, 0, 0.25) !important;
-    transform: translateY(-3px);
-}
+/* Museum Stage Card Hover (Desktop Only) */
+@media (hover: hover) and (pointer: fine) {
+  .stage-content:hover {
+      border-color: rgba(255, 215, 0, 0.7) !important;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85), 0 0 25px rgba(255, 215, 0, 0.25) !important;
+      transform: translateY(-3px);
+  }
 
-.stage-content:hover .stage-enter-pill {
-    opacity: 1;
-    transform: translateX(4px);
+  .stage-content:hover .stage-enter-pill {
+      opacity: 1;
+      transform: translateX(4px);
+  }
 }
 
 .museum-mobile-content {
@@ -774,11 +1355,6 @@ body {
       box-shadow: 0 14px 35px rgba(0, 0, 0, 0.85), 0 0 22px rgba(100, 181, 246, 0.32);
   }
 
-  /* Subscribe Card Hover */
-  .subscribe-card:hover {
-      border-color: #FFD700;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 215, 0, 0.3);
-  }
 }
 
 /* Inner Card Typography & Micro Metadata Badges */
@@ -1002,93 +1578,6 @@ footer {
     max-width: 340px;
     line-height: 1.5;
 }
-.footer-subscribe-form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    width: 100%;
-    max-width: 320px;
-}
-.footer-form-inputs {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-    width: 100%;
-}
-.footer-name-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.45rem;
-    width: 100%;
-}
-.footer-email-row {
-    display: flex;
-    gap: 0.45rem;
-    width: 100%;
-}
-.footer-subscribe-form input[type="text"]:not(.bot-trap),
-.footer-subscribe-form input[type="email"] {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #fff;
-    padding: 0.5rem 0.75rem;
-    border-radius: 6px;
-    font-family: var(--font-main);
-    font-size: 0.8rem;
-    outline: none;
-    transition: all 0.3s ease;
-    width: 100%;
-    box-sizing: border-box;
-}
-.footer-subscribe-form input[type="text"]:not(.bot-trap):hover,
-.footer-subscribe-form input[type="email"]:hover {
-    border-color: rgba(255, 215, 0, 0.65);
-    background: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 0 12px rgba(255, 215, 0, 0.2);
-}
-.footer-subscribe-form input[type="text"]:not(.bot-trap):focus,
-.footer-subscribe-form input[type="email"]:focus {
-    border-color: #FFD700;
-    background: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 0 16px rgba(255, 215, 0, 0.35);
-}
-.footer-subscribe-form input::placeholder {
-    color: rgba(255, 255, 255, 0.42);
-    font-size: 0.76rem;
-    font-style: italic;
-}
-.footer-subscribe-form button {
-    background: #FFD700;
-    color: #050608;
-    border: none;
-    padding: 0.5rem 1.1rem;
-    border-radius: 50px;
-    cursor: pointer;
-    font-family: var(--font-main);
-    font-weight: 600;
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    letter-spacing: 1px;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-}
-.footer-subscribe-form button:hover {
-    background: #fff;
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
-    transform: translateY(-2px);
-}
-.footer-success-message {
-    margin-top: 0.75rem;
-}
-.footer-success-message p {
-    color: #FFD700;
-    font-style: italic;
-    font-size: 0.95rem;
-    margin-bottom: 0;
-}
 
 /* Right Side of Top Tier */
 .footer-right {
@@ -1306,35 +1795,6 @@ footer {
     max-width: none;
     text-align: center;
   }
-  .footer-subscribe-form {
-    flex-direction: column;
-    width: 100%;
-    max-width: 310px;
-    gap: 0.5rem;
-    align-items: stretch;
-  }
-  .footer-form-inputs {
-    width: 100%;
-  }
-  .footer-name-row {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.4rem;
-  }
-  .footer-email-row {
-    display: flex;
-    gap: 0.4rem;
-  }
-  .footer-subscribe-form input[type="email"],
-  .footer-subscribe-form input[type="text"]:not(.bot-trap) {
-    width: 100%;
-    font-size: 0.78rem !important;
-  }
-  .footer-subscribe-form button {
-    padding: 0.5rem 1.1rem !important;
-    font-size: 0.72rem !important;
-    justify-content: center;
-  }
-
   .footer-right {
     width: 100%;
     align-items: center !important;
@@ -1518,6 +1978,34 @@ footer {
       transition: color 0.3s, text-shadow 0.3s;
   }
   .mobile-nav-overlay a.active { color: #FFD700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.6); }
+
+  .mobile-sign-in-btn {
+      color: #FFD700 !important;
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      padding: 0.55rem 1.4rem;
+      border-radius: 50px;
+      margin-top: 0.4rem;
+      width: 100%;
+      text-align: center;
+      align-self: center;
+      cursor: pointer;
+      font-size: 0.82rem !important;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+  }
+  .mobile-sign-in-btn:hover {
+      background: rgba(255, 215, 0, 0.15) !important;
+      border-color: #FFD700 !important;
+  }
+  .mobile-sign-in-btn.authenticated {
+      color: #FFD700 !important;
+      border-color: rgba(255, 215, 0, 0.5);
+  }
   
   /* Mobile Cards - Static View */
   .card { 
@@ -1687,23 +2175,6 @@ footer {
       user-select: none !important;
   }
 
-  /* 4. Mobile Menu Subscribe Button */
-  .mobile-subscribe-btn {
-    color: #FFD700 !important;
-    border: 1px solid rgba(255, 215, 0, 0.3);
-    padding: 0.6rem 1.5rem;
-    border-radius: 50px;
-    margin-top: 0.5rem;
-    width: 100%; /* Stretches to fill the compact card */
-    text-align: center;
-    align-self: center;
-    cursor: pointer;
-  }
-  
-  #silent-subscribe-form button .btn-arrow {
-      display: none;
-  }
-
   /* 5. Page Intro & Sealed Text Mobile */
   .page-intro p, .sealed-text {
     font-size: 0.92rem !important;
@@ -1772,41 +2243,14 @@ footer {
       box-shadow: none !important;
   }
 
-  /* COMPLETE REMOVAL OF BUTTON & INPUT HOVERS ON MOBILE */
-  .sign-in-btn:hover,
-  .subscribe-btn:hover,
-  .tier-right .sign-in-btn:hover,
-  .tier-right .subscribe-btn:hover,
-  .mobile-subscribe-btn:hover,
-  .mobile-sign-in-btn:hover {
-      color: #FFD700 !important;
-      background: transparent !important;
-      border-color: rgba(255, 215, 0, 0.55) !important;
-      transform: none !important;
-      box-shadow: none !important;
-  }
+  /* TACTILE TAP FEEDBACK: Instant white flash on click/tap */
   #silent-subscribe-form button:hover {
       background: #FFD700 !important;
       color: #050608 !important;
       transform: none !important;
       box-shadow: none !important;
   }
-  .footer-subscribe-form button:hover {
-      background: #FFD700 !important;
-      color: #050608 !important;
-      transform: none !important;
-      box-shadow: none !important;
-  }
-  #silent-subscribe-form input:hover,
-  /* TACTILE TAP FEEDBACK: Instant white flash on click/tap */
-  .sign-in-btn:active,
-  .subscribe-btn:active,
-  .tier-right .sign-in-btn:active,
-  .tier-right .subscribe-btn:active,
-  .mobile-subscribe-btn:active,
-  .mobile-sign-in-btn:active,
   #silent-subscribe-form button:active,
-  .footer-subscribe-form button:active,
   .sidebar-share-btn:active {
       background: #ffffff !important;
       color: #000000 !important;
@@ -3545,7 +3989,7 @@ body:has(.bg-fiction) .card-simple {
 
 #subscribe-engine .quote-text {
     font-size: 0.95rem;
-    letter-spacing: normal; /* Reset from main quote style */
+    letter-spacing: normal;
     line-height: 1.6;
 }
 
@@ -3627,27 +4071,23 @@ body:has(.bg-fiction) .card-simple {
 }
 
 #subscribe-engine .subscribe-card {
-    /* Apply hover styles statically */
     border-color: #FFD700;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 215, 0, 0.3);
-    transform: none !important; /* Prevent lift from JS and parallax */
+    transform: none !important;
     cursor: default;
     background: rgba(10, 15, 20, 0.65);
 }
 
-/* Override the hover state to do nothing */
 #subscribe-engine .subscribe-card:hover {
-    border-color: #FFD700; /* Keep same */
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 215, 0, 0.3); /* Keep same */
-    transform: none !important; /* Keep same */
-    background: rgba(10, 15, 20, 0.65); /* Match the general hover background */
+    border-color: #FFD700;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 215, 0, 0.3);
+    transform: none !important;
+    background: rgba(10, 15, 20, 0.65);
 }
 
-/* Disable the mouse-follow glow */
 #subscribe-engine .subscribe-card::after {
     display: none !important;
 }
-
 
 @media (hover: hover) and (pointer: fine) {
   #silent-subscribe-form button:hover {
@@ -3657,7 +4097,6 @@ body:has(.bg-fiction) .card-simple {
   }
 }
 
-/* Success Message State */
 .subscribe-success {
     position: absolute;
     top: auto;
@@ -3682,7 +4121,6 @@ body:has(.bg-fiction) .card-simple {
     text-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
 }
 
-/* Active State Classes (Triggered by JS) */
 .glass-panel.submitted #silent-subscribe-form {
     opacity: 0;
     transform: translateY(-20px);
@@ -4162,11 +4600,11 @@ img,
 }
 
 /* Policy & Legal Content Link Styling - Eliminates Browser Blue */
-.policy-card a:not(.subscribe-btn):not(.btn):not(.legal-hub-card),
-.policy-text a:not(.subscribe-btn):not(.btn):not(.legal-hub-card),
-.policy-section a:not(.subscribe-btn):not(.btn):not(.legal-hub-card),
-.policy-contact-box a:not(.subscribe-btn):not(.btn):not(.legal-hub-card),
-.policy-callout a:not(.subscribe-btn):not(.btn):not(.legal-hub-card) {
+.policy-card a:not(.patronage-btn):not(.btn):not(.legal-hub-card),
+.policy-text a:not(.patronage-btn):not(.btn):not(.legal-hub-card),
+.policy-section a:not(.patronage-btn):not(.btn):not(.legal-hub-card),
+.policy-contact-box a:not(.patronage-btn):not(.btn):not(.legal-hub-card),
+.policy-callout a:not(.patronage-btn):not(.btn):not(.legal-hub-card) {
     color: #FFD700 !important;
     text-decoration: underline !important;
     text-decoration-color: rgba(255, 215, 0, 0.45) !important;
@@ -4177,27 +4615,27 @@ img,
 }
 
 /* Retain gold color on visited links */
-.policy-card a:visited:not(.subscribe-btn):not(.btn):not(.legal-hub-card),
-.policy-text a:visited:not(.subscribe-btn):not(.btn):not(.legal-hub-card),
-.policy-section a:visited:not(.subscribe-btn):not(.btn):not(.legal-hub-card),
-.policy-contact-box a:visited:not(.subscribe-btn):not(.btn):not(.legal-hub-card),
-.policy-callout a:visited:not(.subscribe-btn):not(.btn):not(.legal-hub-card) {
+.policy-card a:visited:not(.patronage-btn):not(.btn):not(.legal-hub-card),
+.policy-text a:visited:not(.patronage-btn):not(.btn):not(.legal-hub-card),
+.policy-section a:visited:not(.patronage-btn):not(.btn):not(.legal-hub-card),
+.policy-contact-box a:visited:not(.patronage-btn):not(.btn):not(.legal-hub-card),
+.policy-callout a:visited:not(.patronage-btn):not(.btn):not(.legal-hub-card) {
     color: #FFD700 !important;
 }
 
 /* Luminous hover effect on clickable policy links */
-.policy-card a:hover:not(.subscribe-btn):not(.btn):not(.legal-hub-card),
-.policy-text a:hover:not(.subscribe-btn):not(.btn):not(.legal-hub-card),
-.policy-section a:hover:not(.subscribe-btn):not(.btn):not(.legal-hub-card),
-.policy-contact-box a:hover:not(.subscribe-btn):not(.btn):not(.legal-hub-card),
-.policy-callout a:hover:not(.subscribe-btn):not(.btn):not(.legal-hub-card) {
+.policy-card a:hover:not(.patronage-btn):not(.btn):not(.legal-hub-card),
+.policy-text a:hover:not(.patronage-btn):not(.btn):not(.legal-hub-card),
+.policy-section a:hover:not(.patronage-btn):not(.btn):not(.legal-hub-card),
+.policy-contact-box a:hover:not(.patronage-btn):not(.btn):not(.legal-hub-card),
+.policy-callout a:hover:not(.patronage-btn):not(.btn):not(.legal-hub-card) {
     color: #ffffff !important;
     text-decoration-color: #FFD700 !important;
     text-shadow: 0 0 10px rgba(255, 215, 0, 0.75), 0 0 20px rgba(255, 215, 0, 0.35) !important;
 }
 
 /* Button link hover in policy cards */
-.policy-contact-box .subscribe-btn {
+.policy-contact-box .patronage-btn {
     transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
 }
 /* replaced by gold button hover */
@@ -4222,13 +4660,6 @@ img,
     cursor: pointer;
 }
 
-.legal-hub-card:hover {
-    background: rgba(255, 215, 0, 0.06) !important;
-    border-color: rgba(255, 215, 0, 0.5) !important;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 215, 0, 0.2) !important;
-}
-
 .legal-hub-card .card-heading {
     display: flex;
     align-items: center;
@@ -4245,21 +4676,30 @@ img,
     transition: all 0.25s ease !important;
 }
 
-.legal-hub-card:hover .card-title {
-    color: #ffffff !important;
-    text-shadow: 0 0 12px rgba(255, 215, 0, 0.8) !important;
-}
-
 .legal-hub-card .card-arrow {
     color: #FFD700;
     font-size: 1.15rem;
     transition: transform 0.25s ease, color 0.25s ease !important;
 }
 
-.legal-hub-card:hover .card-arrow {
-    transform: translateX(5px);
-    color: #ffffff !important;
-    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+@media (hover: hover) and (pointer: fine) {
+    .legal-hub-card:hover {
+        background: rgba(255, 215, 0, 0.06) !important;
+        border-color: rgba(255, 215, 0, 0.5) !important;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 215, 0, 0.2) !important;
+    }
+
+    .legal-hub-card:hover .card-title {
+        color: #ffffff !important;
+        text-shadow: 0 0 12px rgba(255, 215, 0, 0.8) !important;
+    }
+
+    .legal-hub-card:hover .card-arrow {
+        transform: translateX(5px);
+        color: #ffffff !important;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+    }
 }
 
 .legal-hub-card p {
@@ -4311,13 +4751,6 @@ img,
     transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
 }
 
-.editorial-hub-card:hover {
-    background: rgba(255, 215, 0, 0.05) !important;
-    border-color: rgba(255, 215, 0, 0.5) !important;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 215, 0, 0.15) !important;
-}
-
 .editorial-hub-card h4 {
     margin: 0 0 0.55rem 0;
     color: #FFD700 !important;
@@ -4328,11 +4761,6 @@ img,
     align-items: center;
     gap: 0.65rem;
     transition: color 0.25s ease;
-}
-
-.editorial-hub-card:hover h4 {
-    color: #ffffff !important;
-    text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
 }
 
 .editorial-hub-card p {
@@ -4353,10 +4781,24 @@ img,
     transition: all 0.25s ease;
 }
 
-.editorial-hub-card:hover .card-action {
-    color: #ffffff !important;
-    padding-left: 4px;
-    text-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+@media (hover: hover) and (pointer: fine) {
+    .editorial-hub-card:hover {
+        background: rgba(255, 215, 0, 0.05) !important;
+        border-color: rgba(255, 215, 0, 0.5) !important;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 215, 0, 0.15) !important;
+    }
+
+    .editorial-hub-card:hover h4 {
+        color: #ffffff !important;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+    }
+
+    .editorial-hub-card:hover .card-action {
+        color: #ffffff !important;
+        padding-left: 4px;
+        text-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+    }
 }
 
 @media (max-width: 768px) {
@@ -4368,124 +4810,175 @@ img,
 
 
 /* ==========================================================================
-   HOMEPAGE FOOTER: 3-COLUMN BALANCED GRID
+   HOMEPAGE & SUBPAGE FOOTER: THE TWO-TIER OPEN FOLIO
    ========================================================================== */
 .footer-grid-layout {
-    padding: 2.8rem 4rem 2rem !important;
+    padding: 1.4rem 2rem 1rem !important;
     background: rgba(10, 15, 20, 0.96);
     border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.footer-grid-container {
-    max-width: 1260px;
-    margin: 0 auto;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1.15fr 1fr;
-    gap: 2.5rem;
-    align-items: center;
-}
-
-/* Left Column: The Dispatch */
-.footer-grid-layout .footer-catch {
-    flex: none;
-    max-width: 330px;
-    text-align: left;
-}
-
-.footer-grid-layout .footer-catch p {
-    color: #e0e0e0;
-    font-size: 0.92rem;
-    margin-bottom: 0.85rem;
-    letter-spacing: 0.04em;
-    line-height: 1.5;
-}
-
-/* Center Column: Quote, Copyright, Legal */
-.footer-center {
+/* Footer Crown Header (Top Centered) */
+.footer-crown {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 0.75rem auto;
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
-    gap: 0.6rem;
 }
 
-.footer-center .footer-quote {
-    font-style: italic;
-    color: #cbd5e1;
-    font-size: 0.95rem;
+.footer-crown-eyebrow {
+    display: inline-block;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    color: #FFD700;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+.footer-crown-quote {
+    color: rgba(224, 224, 224, 0.88);
+    font-size: 0.94rem;
     letter-spacing: 0.04em;
-    margin: 0;
     line-height: 1.5;
+    font-style: italic;
+    margin: 0 0 0.55rem 0;
 }
 
-.footer-center .copyright {
-    color: rgba(255, 255, 255, 0.52);
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    margin: 0;
-}
-
-.footer-legal-links {
+/* Very thin golden line under the quote */
+.footer-crown-divider {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-    margin-top: 0.15rem;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
 }
 
-.footer-legal-links a {
-    color: rgba(255, 255, 255, 0.55);
-    text-decoration: none;
-    font-size: 0.74rem;
-    letter-spacing: 0.04em;
-    transition: color 0.3s ease, text-shadow 0.3s ease;
+.footer-crown-divider .crown-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.32), transparent);
 }
 
-.footer-legal-links a:hover {
+.footer-crown-divider .crown-emblem {
     color: #FFD700;
-    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
-}
-
-.footer-legal-links .legal-dot {
-    color: rgba(255, 215, 0, 0.35);
-    font-size: 0.75rem;
+    font-size: 0.68rem;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.65);
     user-select: none;
 }
 
-/* Right Column: Navigation Rows & Socials */
-.footer-grid-layout .footer-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    text-align: right;
-    gap: 0.7rem;
+/* Tier 1: Two-Wing Directory Split */
+.footer-c-directory {
+    max-width: 760px;
+    margin: 0 auto 0.85rem auto;
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 2.8rem;
+    align-items: center;
 }
 
+.footer-c-wing {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-c-wing.left {
+    align-items: flex-start;
+    text-align: left;
+}
+
+.footer-c-wing.right {
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+}
+
+/* Left Column: Sanctuary Links (Left-Aligned Only) */
+.footer-sanctuary-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.footer-sanctuary-links li {
+    margin: 0;
+    padding: 0;
+}
+
+.footer-sanctuary-links li a {
+    color: rgba(255, 255, 255, 0.68);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    transition: color 0.25s ease, text-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.footer-sanctuary-links li a span {
+    color: rgba(255, 215, 0, 0.5);
+    font-size: 0.65rem;
+    line-height: 1;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .footer-sanctuary-links li a:hover {
+        color: #FFD700 !important;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+        transform: translateX(3px);
+    }
+
+    .footer-sanctuary-links li a:hover span {
+        color: #FFD700;
+        transform: scale(1.2);
+    }
+}
+
+.footer-sanctuary-links li a.active {
+    color: #FFD700 !important;
+}
+
+/* Right Column: Navigation Rows & Centered Socials */
 .footer-nav-row {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 0.85rem;
+    justify-content: center;
+    gap: 0.75rem;
 }
 
 .footer-nav-row a {
     color: rgba(255, 255, 255, 0.75);
     font-size: 0.78rem;
     text-transform: uppercase;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     text-decoration: none;
     transition: color 0.25s ease, text-shadow 0.25s ease;
     white-space: nowrap;
 }
 
-.footer-nav-row a:hover {
+.footer-nav-row a:hover,
+.footer-nav-row a:visited:hover {
     color: #FFD700 !important;
     text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.45) !important;
 }
 
-/* .footer-nav-row a.highlight-room unlocked */
+.footer-nav-row a.active,
+.footer-nav-row a.active:visited {
+    color: #FFD700 !important;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8) !important;
+    font-weight: 500 !important;
+}
 
 .footer-nav-row .nav-dot {
     color: rgba(255, 215, 0, 0.35);
@@ -4493,20 +4986,16 @@ img,
     user-select: none;
 }
 
-.footer-nav-secondary {
-    gap: 0.95rem;
-}
-
-/* Social Icons (Sleek & Smaller) */
-.footer-grid-layout .footer-socials {
+/* Social Icons (Centered underneath Nav) */
+.footer-socials {
     display: flex;
     gap: 0.55rem;
     align-items: center;
-    justify-content: flex-end;
-    margin-top: 0.35rem;
+    justify-content: center;
+    margin-top: 0.1rem;
 }
 
-.footer-grid-layout .footer-socials a {
+.footer-socials a {
     color: rgba(255, 255, 255, 0.65);
     font-size: 0.68rem;
     width: 26px;
@@ -4521,52 +5010,336 @@ img,
     text-decoration: none;
 }
 
-.footer-grid-layout .footer-socials a:hover {
-    color: #FFD700;
-    border-color: #FFD700;
-    background: rgba(255, 215, 0, 0.1);
+.footer-socials a:hover,
+.footer-socials a:visited:hover {
+    color: #FFD700 !important;
+    border-color: #FFD700 !important;
+    background: rgba(255, 215, 0, 0.1) !important;
     transform: translateY(-2px);
-    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3) !important;
 }
 
-/* Mobile Responsiveness */
-@media (max-width: 960px) {
+/* Vertical Center Divider */
+.footer-c-divider {
+    width: 1px;
+    height: 100%;
+    min-height: 90px;
+    background: linear-gradient(180deg, transparent, rgba(255, 215, 0, 0.28), rgba(255, 255, 255, 0.08), transparent);
+}
+
+/* Tier 2: Legal Baseline Divider */
+.footer-c-baseline-divider {
+    max-width: 760px;
+    height: 1px;
+    margin: 0 auto 0.65rem auto;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.24), rgba(255, 255, 255, 0.08), transparent);
+}
+
+/* Tier 2: Stacked Centered Baseline */
+.footer-c-baseline {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.3rem;
+}
+
+.footer-c-baseline .copyright {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    margin: 0;
+}
+
+.footer-legal-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    margin: 0;
+}
+
+.footer-legal-links a {
+    color: rgba(255, 255, 255, 0.55);
+    text-decoration: none;
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Golden Hover on Policy Links (Bulletproof across visited and unvisited) */
+.footer-legal-links a:hover,
+.footer-legal-links a:visited:hover,
+.footer-legal-links a.active {
+    color: #FFD700 !important;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.6) !important;
+}
+
+.footer-legal-links .legal-dot {
+    color: rgba(255, 215, 0, 0.35);
+    font-size: 0.75rem;
+    user-select: none;
+}
+
+/* Mobile Responsiveness across Phones & Tablets */
+@media (max-width: 900px) {
+    /* Squeezed, Elegant Mobile Footer */
     .footer-grid-layout {
-        padding: 2.2rem 1.5rem 1.6rem !important;
+        padding: 1.25rem 1rem 0.85rem !important;
     }
-    .footer-grid-container {
-        grid-template-columns: 1fr;
-        gap: 2.2rem;
-        text-align: center;
+    .footer-crown {
+        margin-bottom: 0.55rem !important;
     }
-    .footer-grid-layout .footer-catch {
-        order: 1;
-        margin: 0 auto;
-        text-align: center;
+    .footer-crown-eyebrow {
+        font-size: 0.65rem !important;
+        letter-spacing: 0.2em !important;
+        margin-bottom: 0.2rem !important;
     }
-    .footer-grid-layout .footer-catch p {
-        text-align: center;
+    .footer-crown-quote {
+        font-size: 0.8rem !important;
+        margin: 0 0 0.35rem 0 !important;
     }
-    /* Pages tabs & socials placed above the 'all rights reserved' / copyright colophon on mobile */
-    .footer-grid-layout .footer-right {
-        order: 2;
-        align-items: center;
-        text-align: center;
-        gap: 0.85rem;
+    .footer-crown-divider {
+        max-width: 180px !important;
     }
-    .footer-center {
-        order: 3;
-        text-align: center;
+    .footer-c-directory {
+        grid-template-columns: 1fr !important;
+        gap: 0.65rem !important;
+        margin: 0 auto 0.65rem auto !important;
+        text-align: center !important;
+    }
+    .footer-c-divider {
+        display: none !important;
+    }
+    .footer-c-wing.left {
+        align-items: center !important;
+        text-align: center !important;
+        width: 100% !important;
+    }
+    .footer-sanctuary-links {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0.3rem 0.65rem !important;
+        text-align: left !important;
+        max-width: 310px !important;
+        margin: 0 auto !important;
+    }
+    .footer-sanctuary-links li a {
+        font-size: 0.72rem !important;
+        gap: 0.3rem !important;
+    }
+    .footer-sanctuary-links li a span {
+        font-size: 0.55rem !important;
+    }
+    .footer-sanctuary-links li a:hover {
+        transform: none !important;
+    }
+    .footer-c-wing.right {
+        align-items: center !important;
+        text-align: center !important;
+        gap: 0.45rem !important;
+        width: 100% !important;
     }
     .footer-nav-row {
-        justify-content: center;
+        gap: 0.65rem !important;
+        justify-content: center !important;
     }
-    .footer-grid-layout .footer-socials {
-        justify-content: center;
-        margin-top: 0.2rem;
+    .footer-nav-row a {
+        font-size: 0.7rem !important;
+        letter-spacing: 0.12em !important;
+    }
+    .footer-nav-row .nav-dot {
+        font-size: 0.65rem !important;
+    }
+    .footer-socials {
+        gap: 0.45rem !important;
+        justify-content: center !important;
+        margin-top: 0 !important;
+    }
+    .footer-socials a {
+        width: 24px !important;
+        height: 24px !important;
+        font-size: 0.62rem !important;
+    }
+    .footer-c-baseline-divider {
+        margin: 0 auto 0.45rem auto !important;
+        max-width: 260px !important;
+    }
+    .footer-c-baseline {
+        gap: 0.2rem !important;
+    }
+    .footer-c-baseline .copyright {
+        font-size: 0.68rem !important;
+        letter-spacing: 0.03em !important;
+    }
+    .footer-legal-links {
+        gap: 0.45rem !important;
+        justify-content: center !important;
+    }
+    .footer-legal-links a {
+        font-size: 0.66rem !important;
+    }
+    .footer-legal-links .legal-dot {
+        font-size: 0.65rem !important;
+    }
+
+    /* Mobile Thresholds: Skimmed Like the Library Cards */
+    .home-portal-section {
+        width: calc(100% - 2rem) !important;
+        margin: 1.8rem auto 0.8rem auto !important;
+    }
+    .portal-header {
+        margin-bottom: 0.75rem !important;
+    }
+    .portal-header .card-badges {
+        margin-bottom: 0.25rem !important;
+    }
+    .portal-main-title {
+        font-size: 1.35rem !important;
+        margin: 0.2rem 0 0 0 !important;
+    }
+    .portal-main-desc {
+        display: none !important;
+    }
+    .portal-grid {
+        display: flex !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        gap: 0.9rem !important;
+        padding: 0.4rem 0 1rem 0 !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+    }
+    .portal-grid::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    /* Skimmed Card: Identical to .showcase-card Library Cards */
+    .portal-nav-card.portal-vibrant-card {
+        flex: 0 0 78vw !important;
+        max-width: 310px !important;
+        min-height: 140px !important;
+        scroll-snap-align: center !important;
+        scroll-snap-stop: normal !important;
+        margin: 0 !important;
+        padding: 1.15rem 1.15rem !important;
+        background: rgba(6, 10, 14, 0.74) !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border-radius: 10px !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+    }
+    .portal-card-header {
+        display: flex !important;
+        align-items: center !important;
+        gap: 0.55rem !important;
+        margin-bottom: 0.45rem !important;
+    }
+    .portal-vibrant-card .portal-icon-badge {
+        width: 24px !important;
+        height: 24px !important;
+        font-size: 0.72rem !important;
+        border: 1px solid rgba(255, 215, 0, 0.3) !important;
+        background: rgba(255, 215, 0, 0.08) !important;
+    }
+    .portal-eyebrow {
+        font-size: 0.62rem !important;
+        letter-spacing: 0.12em !important;
+        color: #FFD700 !important;
+        margin: 0 !important;
+    }
+    .portal-vibrant-title {
+        font-size: 1.15rem !important;
+        font-weight: 500 !important;
+        color: #ffffff !important;
+        line-height: 1.35 !important;
+        margin: 0 0 0.5rem 0 !important;
+    }
+    .portal-vibrant-excerpt {
+        display: none !important;
+    }
+    .portal-card-action-row {
+        padding-top: 0.5rem !important;
+        margin-top: auto !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+        display: flex !important;
+        justify-content: flex-start !important;
+    }
+    /* Action Link: Slim Text Link with Arrow (No Big Yellow Pill Capsule) */
+    .portal-action-pill {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        color: #FFD700 !important;
+        font-size: 0.82rem !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.04em !important;
+        text-transform: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.35rem !important;
+    }
+    .portal-action-pill .btn-arrow {
+        color: #FFD700 !important;
+        transition: transform 0.2s ease !important;
+    }
+    .portal-sub-hint {
+        display: none !important;
+    }
+
+    /* Streamline Celestial Section Divider */
+    .section-divider-celestial {
+        margin: 1.5rem auto 1.2rem auto !important;
+    }
+
+    /* Streamline Patronage Card on Mobile (Skimmed Like Library Cards) */
+    .home-patronage-section {
+        width: calc(100% - 2rem) !important;
+        margin: 0 auto 1.5rem auto !important;
+    }
+    .patronage-header {
+        margin-bottom: 0.75rem !important;
+    }
+    .patronage-title {
+        font-size: 1.35rem !important;
+    }
+    .patronage-vibrant-card {
+        padding: 1.15rem 1.15rem !important;
+        border-radius: 10px !important;
+        background: rgba(6, 10, 14, 0.74) !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        max-width: 100% !important;
+    }
+    .patronage-vibrant-excerpt {
+        font-size: 0.84rem !important;
+        line-height: 1.5 !important;
+        margin-bottom: 0.65rem !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+    }
+    .patronage-vibrant-card .portal-action-pill {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        color: #FFD700 !important;
+        font-size: 0.82rem !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.04em !important;
+        text-transform: none !important;
     }
 }
-
 
 /* =========================================
    HOMEPAGE PATRONAGE & SUPPORT SECTION
@@ -4574,10 +5347,57 @@ img,
 .home-patronage-section {
     position: relative;
     z-index: 20;
-    max-width: 820px;
-    margin: 0 auto 5rem;
-    padding: 0 1.5rem;
-    text-align: center;
+    width: calc(100% - 4.5rem);
+    max-width: 1200px;
+    margin: 0 auto 2.2rem auto;
+    padding: 0;
+}
+
+.patronage-header {
+    margin-bottom: 1.6rem;
+}
+
+.patronage-vibrant-card {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.patronage-badge {
+    background: rgba(255, 215, 0, 0.12) !important;
+    border-color: rgba(255, 215, 0, 0.45) !important;
+    color: #FFD700 !important;
+}
+
+.patronage-badge + div .portal-eyebrow {
+    color: #FFD700 !important;
+}
+
+.section-divider-celestial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    max-width: 720px;
+    margin: 2.2rem auto 2rem auto;
+}
+
+.section-divider-celestial .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.28), transparent);
+}
+
+.section-divider-celestial .divider-emblem {
+    color: #FFD700;
+    font-size: 0.82rem;
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.65);
+    user-select: none;
 }
 
 .patronage-card {
@@ -4595,9 +5415,11 @@ img,
     transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-.patronage-card:hover {
-    border-color: rgba(255, 215, 0, 0.22) !important;
-    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.45), 0 0 25px rgba(255, 215, 0, 0.06);
+@media (hover: hover) and (pointer: fine) {
+    .patronage-card:hover {
+        border-color: rgba(255, 215, 0, 0.22) !important;
+        box-shadow: 0 16px 45px rgba(0, 0, 0, 0.45), 0 0 25px rgba(255, 215, 0, 0.06);
+    }
 }
 
 .patronage-eyebrow {
@@ -4645,35 +5467,20 @@ img,
     transition: all 0.3s ease;
 }
 
-.patronage-button:hover {
-    background: #FFD700;
-    color: #050608;
-    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
-    transform: translateY(-2px);
-}
-
 .patronage-button .btn-arrow {
     transition: transform 0.25s ease;
 }
 
-.patronage-button:hover .btn-arrow {
-    transform: translateX(4px);
-}
+@media (hover: hover) and (pointer: fine) {
+    .patronage-button:hover {
+        background: #FFD700;
+        color: #050608;
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        transform: translateY(-2px);
+    }
 
-@media (max-width: 768px) {
-    .home-patronage-section {
-        margin: 0 auto 3.5rem;
-        padding: 0 1rem;
-    }
-    .patronage-card {
-        padding: 2rem 1.5rem;
-        gap: 0.9rem;
-    }
-    .patronage-title {
-        font-size: 1.35rem;
-    }
-    .patronage-text {
-        font-size: 0.88rem;
+    .patronage-button:hover .btn-arrow {
+        transform: translateX(4px);
     }
 }
 
@@ -4711,8 +5518,7 @@ footer,
 footer input,
 footer textarea,
 .footer-grid-layout input,
-.footer-grid-layout textarea,
-.footer-subscribe-form input {
+.footer-grid-layout textarea {
     -webkit-user-select: text !important;
     -moz-user-select: text !important;
     -ms-user-select: text !important;
@@ -4814,8 +5620,13 @@ a:visited {
     font-weight: 500 !important;
 }
 
-.footer-legal-links a:visited {
+.footer-legal-links a:visited:not(:hover) {
     color: rgba(255, 255, 255, 0.55) !important;
+}
+.footer-legal-links a:hover,
+.footer-legal-links a:visited:hover {
+    color: #FFD700 !important;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.6) !important;
 }
 .footer-socials a:visited {
     color: rgba(255, 255, 255, 0.65) !important;
@@ -4846,17 +5657,17 @@ a:visited {
    ========================================================================== */
 
 /* Policy & Legal Content Link Styling - Luminous Gold with Underline */
-body.legal-page .reading-text a:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-body.legal-page .policy-card a:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-body.legal-page .policy-text a:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-body.legal-page .policy-section a:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-body.legal-page .policy-contact-box a:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-body.legal-page .policy-callout a:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-.policy-card a:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-.policy-text a:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-.policy-section a:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-.policy-contact-box a:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-.policy-callout a:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card) {
+body.legal-page .reading-text a:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+body.legal-page .policy-card a:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+body.legal-page .policy-text a:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+body.legal-page .policy-section a:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+body.legal-page .policy-contact-box a:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+body.legal-page .policy-callout a:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+.policy-card a:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+.policy-text a:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+.policy-section a:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+.policy-contact-box a:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+.policy-callout a:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card) {
     color: #FFD700 !important;
     text-decoration: underline !important;
     text-decoration-color: rgba(255, 215, 0, 0.45) !important;
@@ -4865,32 +5676,32 @@ body.legal-page .policy-callout a:not(.btn):not(.subscribe-btn):not(.legal-hub-c
     transition: all 0.25s ease !important;
 }
 
-body.legal-page .reading-text a:visited:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-body.legal-page .policy-card a:visited:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-body.legal-page .policy-text a:visited:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-body.legal-page .policy-section a:visited:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-body.legal-page .policy-contact-box a:visited:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-body.legal-page .policy-callout a:visited:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-.policy-card a:visited:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-.policy-text a:visited:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-.policy-section a:visited:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-.policy-contact-box a:visited:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-.policy-callout a:visited:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card) {
+body.legal-page .reading-text a:visited:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+body.legal-page .policy-card a:visited:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+body.legal-page .policy-text a:visited:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+body.legal-page .policy-section a:visited:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+body.legal-page .policy-contact-box a:visited:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+body.legal-page .policy-callout a:visited:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+.policy-card a:visited:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+.policy-text a:visited:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+.policy-section a:visited:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+.policy-contact-box a:visited:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+.policy-callout a:visited:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card) {
     color: #FFD700 !important;
     text-decoration-color: rgba(255, 215, 0, 0.45) !important;
 }
 
-body.legal-page .reading-text a:hover:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-body.legal-page .policy-card a:hover:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-body.legal-page .policy-text a:hover:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-body.legal-page .policy-section a:hover:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-body.legal-page .policy-contact-box a:hover:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-body.legal-page .policy-callout a:hover:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-.policy-card a:hover:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-.policy-text a:hover:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-.policy-section a:hover:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-.policy-contact-box a:hover:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card),
-.policy-callout a:hover:not(.btn):not(.subscribe-btn):not(.legal-hub-card):not(.editorial-hub-card) {
+body.legal-page .reading-text a:hover:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+body.legal-page .policy-card a:hover:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+body.legal-page .policy-text a:hover:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+body.legal-page .policy-section a:hover:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+body.legal-page .policy-contact-box a:hover:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+body.legal-page .policy-callout a:hover:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+.policy-card a:hover:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+.policy-text a:hover:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+.policy-section a:hover:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+.policy-contact-box a:hover:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card),
+.policy-callout a:hover:not(.btn):not(.patronage-btn):not(.legal-hub-card):not(.editorial-hub-card) {
     color: #ffffff !important;
     text-decoration-color: #FFD700 !important;
     text-shadow: 0 0 10px rgba(255, 215, 0, 0.75), 0 0 20px rgba(255, 215, 0, 0.35) !important;
@@ -4964,12 +5775,14 @@ a.back-to-top-btn:hover,
    GLOBAL CONTENT SELECTION PROTECTION: CONFINED EXCLUSIVELY TO LEGAL PAGES
    Removes text selection across the header, homepage, cards, reading text, etc.
    ========================================================================== */
-*, *::before, *::after {
+*, *::before, *::after, html, body {
     -webkit-user-select: none !important;
     -moz-user-select: none !important;
     -ms-user-select: none !important;
     user-select: none !important;
     -webkit-touch-callout: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
 }
 
 /* Explicitly enable text selection ONLY on Legal & Policy pages */
@@ -5002,6 +5815,34 @@ input, textarea, select, [contenteditable="true"] {
     -moz-user-select: text !important;
     -ms-user-select: text !important;
     user-select: text !important;
+    -webkit-touch-callout: default !important;
+}
+
+/* Strict Content Protection for Literary Works: Essays, Poems, Fiction */
+.reading-container:not(.policy-container) .reading-main:not(.policy-card):not(.about-card),
+.reading-container:not(.policy-container) .reading-text:not(.policy-text),
+.reading-text:not(.policy-text),
+.prose-article,
+.poem-article,
+.fiction-article,
+.poem-verse,
+.poem-line,
+.reading-content,
+.article-content,
+.page-intro,
+.quote-glass,
+.quote-glass *,
+.showcase-card,
+.content-card,
+.content-grid,
+.museum-stage,
+body:has(.long-read-bg),
+body:has(.long-read-bg) * {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
 }
 
 /* ==========================================================================
@@ -5038,11 +5879,13 @@ input, textarea, select, [contenteditable="true"] {
     padding: 2.2rem 2.2rem !important;
 }
 
-.patronage-showcase-card:hover {
-    border-color: rgba(255, 215, 0, 0.65) !important;
-    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.85), 0 0 22px rgba(255, 215, 0, 0.32) !important;
-    transform: translateY(-5px);
-    background: rgba(10, 15, 20, 0.65) !important;
+@media (hover: hover) and (pointer: fine) {
+    .patronage-showcase-card:hover {
+        border-color: rgba(255, 215, 0, 0.65) !important;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.85), 0 0 22px rgba(255, 215, 0, 0.32) !important;
+        transform: translateY(-5px);
+        background: rgba(10, 15, 20, 0.65) !important;
+    }
 }
 
 /* Room Page Featured Grid Layouts */
@@ -5128,7 +5971,7 @@ input, textarea, select, [contenteditable="true"] {
    SUPPORT PAGE PAYMENT BUTTON HOVER FIX
    Prevents whiteout; provides crisp, radiant gold background with black text
    ========================================================================== */
-.policy-contact-box .subscribe-btn {
+.policy-contact-box .patronage-btn {
     background: rgba(255, 215, 0, 0.12) !important;
     border: 1px solid rgba(255, 215, 0, 0.6) !important;
     color: #FFD700 !important;
@@ -5145,27 +5988,29 @@ input, textarea, select, [contenteditable="true"] {
     text-decoration: none !important;
 }
 
-.policy-contact-box .subscribe-btn .placeholder-pill {
+.policy-contact-box .patronage-btn .placeholder-pill {
     background: rgba(255, 215, 0, 0.15) !important;
     color: #FFD700 !important;
     border: 1px dashed rgba(255, 215, 0, 0.5) !important;
     transition: all 0.3s ease !important;
 }
 
-.policy-contact-box .subscribe-btn:hover {
-    background: #FFD700 !important;
-    color: #050608 !important;
-    border-color: #FFD700 !important;
-    box-shadow: 0 0 25px rgba(255, 215, 0, 0.6), 0 8px 25px rgba(0, 0, 0, 0.5) !important;
-    transform: translateY(-2px) !important;
-}
+@media (hover: hover) and (pointer: fine) {
+    .policy-contact-box .patronage-btn:hover {
+        background: #FFD700 !important;
+        color: #050608 !important;
+        border-color: #FFD700 !important;
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.6), 0 8px 25px rgba(0, 0, 0, 0.5) !important;
+        transform: translateY(-2px) !important;
+    }
 
-.policy-contact-box .subscribe-btn:hover,
-.policy-contact-box .subscribe-btn:hover * {
-    color: #050608 !important;
-    background: transparent !important;
-    border-color: rgba(5, 6, 8, 0.45) !important;
-    text-shadow: none !important;
+    .policy-contact-box .patronage-btn:hover,
+    .policy-contact-box .patronage-btn:hover * {
+        color: #050608 !important;
+        background: transparent !important;
+        border-color: rgba(5, 6, 8, 0.45) !important;
+        text-shadow: none !important;
+    }
 }
 
 /* ==========================================================================
@@ -5201,11 +6046,13 @@ input, textarea, select, [contenteditable="true"] {
     transition: color 0.3s ease, padding-left 0.3s ease !important;
 }
 
-.patronage-showcase-card:hover .read-link {
-    transform: none !important;
-    padding-left: 6px !important;
-    color: #ffffff !important;
-    text-shadow: 0 0 10px rgba(255, 215, 0, 0.7) !important;
+@media (hover: hover) and (pointer: fine) {
+    .patronage-showcase-card:hover .read-link {
+        transform: none !important;
+        padding-left: 6px !important;
+        color: #ffffff !important;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.7) !important;
+    }
 }
 
 
@@ -5215,6 +6062,12 @@ input, textarea, select, [contenteditable="true"] {
    Eliminates all sticky hover states, glows, lifts, and shifts on mobile screens & touchpads.
    ========================================================================== */
 @media (hover: none), (pointer: coarse), (max-width: 900px) {
+    /* Global Touch Tap Highlight Neutralization */
+    *, *::before, *::after, html, body {
+        -webkit-tap-highlight-color: transparent !important;
+        -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
+    }
+
     /* 1. Ribbon & Mobile Navigation */
     .mobile-home-icon:hover,
     .mobile-home-icon:visited:hover {
@@ -5250,15 +6103,26 @@ input, textarea, select, [contenteditable="true"] {
         color: #FFD700 !important;
         text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.45) !important;
     }
-    .mobile-subscribe-btn:hover,
+    .sign-in-btn:hover,
     .mobile-sign-in-btn:hover {
         transform: none !important;
         box-shadow: none !important;
-        background: transparent !important;
-        color: #ffffff !important;
     }
 
-    /* 2. Footer Navigation, Legal Links & Socials */
+    /* 2. Footer Sanctuary, Navigation, Legal Links & Socials */
+    .footer-sanctuary-links li a:hover,
+    .footer-sanctuary-links li a:visited:hover {
+        color: rgba(255, 255, 255, 0.75) !important;
+        text-shadow: none !important;
+        transform: none !important;
+    }
+    .footer-sanctuary-links li a:hover span {
+        color: #FFD700 !important;
+        transform: none !important;
+    }
+    .footer-sanctuary-links li a.active:hover {
+        color: #FFD700 !important;
+    }
     .footer-nav-row a:not(.active):hover,
     .footer-nav-row a:not(.active):visited:hover {
         color: rgba(255, 255, 255, 0.75) !important;
@@ -5270,8 +6134,8 @@ input, textarea, select, [contenteditable="true"] {
     }
     .footer-legal-links a:hover,
     .footer-legal-links a:visited:hover {
-        color: rgba(255, 255, 255, 0.55) !important;
-        text-shadow: none !important;
+        color: #FFD700 !important;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.6) !important;
         text-decoration: none !important;
     }
     .footer-grid-layout .footer-socials a:hover,
@@ -5284,30 +6148,14 @@ input, textarea, select, [contenteditable="true"] {
         box-shadow: none !important;
         text-shadow: none !important;
     }
-    .footer-socials a[href*="instagram"]:hover,
-    .footer-socials a[href*="x.com"]:hover,
-    .footer-socials a[href*="linkedin"]:hover,
-    .footer-socials a[href^="mailto"]:hover {
-        color: rgba(255, 255, 255, 0.65) !important;
-        border-color: rgba(255, 255, 255, 0.12) !important;
-        background: rgba(255, 255, 255, 0.04) !important;
-        transform: none !important;
-        box-shadow: none !important;
-    }
-    .footer-subscribe-form button:hover {
-        background: transparent !important;
-        color: #ffffff !important;
-        box-shadow: none !important;
-        transform: none !important;
-    }
-    .footer-subscribe-form input[type="text"]:not(.bot-trap):hover,
-    .footer-subscribe-form input[type="email"]:not(.bot-trap):hover {
-        border-color: rgba(255, 255, 255, 0.12) !important;
-        background: rgba(255, 255, 255, 0.03) !important;
-        box-shadow: none !important;
-    }
 
-    /* 3. Cards, Panels, Highlights & Displays */
+    /* 3. All Cards, Panels, Highlights & Displays (Zero Sticky Hover on Tap) */
+    .portal-vibrant-card:hover,
+    .portal-nav-card:hover,
+    .portal-card:hover,
+    .patronage-vibrant-card:hover,
+    .patronage-showcase-card:hover,
+    .patronage-card:hover,
     .showcase-card:hover,
     .glass-panel:hover,
     .card-simple:hover,
@@ -5315,17 +6163,55 @@ input, textarea, select, [contenteditable="true"] {
     .solid-glass:hover,
     .about-card:hover,
     .policy-card:hover,
-    .patronage-card:hover,
     .editorial-hub-card:hover,
     .legal-hub-card:hover,
     .prose-grid .showcase-card:hover,
     .verse-grid .showcase-card:hover,
     .tales-grid .showcase-card:hover,
-    a.solid-glass:hover {
+    .prose-grid-room .showcase-card:hover,
+    .verse-grid-room .showcase-card:hover,
+    .tales-grid-room .showcase-card:hover,
+    a.solid-glass:hover,
+    a.solid-glass.fire-theme:hover,
+    a.solid-glass.water-theme:hover,
+    .card-anchor:hover,
+    .card-anchor.fire-theme:hover,
+    .card-anchor.water-theme:hover,
+    .card-static:hover,
+    .solid-glass.card-static:hover {
         transform: none !important;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
-        border-color: rgba(255, 255, 255, 0.08) !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+        border-color: rgba(255, 255, 255, 0.12) !important;
+        filter: none !important;
     }
+
+    .portal-vibrant-card:hover .portal-icon-badge {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+
+    .portal-vibrant-card:hover .portal-action-pill,
+    .portal-action-pill:hover,
+    .patronage-vibrant-card .portal-action-pill:hover {
+        background: transparent !important;
+        border: none !important;
+        color: #FFD700 !important;
+        box-shadow: none !important;
+        transform: none !important;
+    }
+
+    .portal-action-pill:hover .btn-arrow,
+    .portal-vibrant-card:hover .portal-action-pill .btn-arrow {
+        transform: none !important;
+        color: #FFD700 !important;
+    }
+
+    .portal-submit-btn:hover,
+    .portal-submit-btn.secondary-portal-btn:hover {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+
     .museum-item:hover,
     .stage-content:hover {
         transform: none !important;
@@ -5348,21 +6234,45 @@ input, textarea, select, [contenteditable="true"] {
         box-shadow: none !important;
     }
 
-    /* 4. Action Buttons & Read Links */
+    /* 4. Action Buttons, Read Links, & Arrows */
     .read-link:hover,
     .read-button:hover,
+    .showcase-card:hover .read-link,
+    .patronage-showcase-card:hover .read-link,
     .card-anchor:hover .read-link,
     .card-action:hover,
     .patronage-button:hover,
-    .btn:hover,
-    .subscribe-btn:hover,
-    .sign-in-btn:hover {
+    .btn:hover {
         transform: none !important;
         box-shadow: none !important;
+        padding-left: 0 !important;
+        text-shadow: none !important;
     }
     .patronage-button:hover .btn-arrow {
         transform: none !important;
     }
+    .policy-contact-box .patronage-btn:hover,
+    .policy-contact-box .patronage-btn:hover * {
+        transform: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        color: #FFD700 !important;
+        border-color: rgba(255, 215, 0, 0.5) !important;
+        text-shadow: none !important;
+    }
+    .legal-hub-card:hover .card-title,
+    .editorial-hub-card:hover h4 {
+        color: #FFD700 !important;
+        text-shadow: none !important;
+    }
+    .legal-hub-card:hover .card-arrow,
+    .editorial-hub-card:hover .card-action {
+        transform: none !important;
+        color: #FFD700 !important;
+        text-shadow: none !important;
+        padding-left: 0 !important;
+    }
+
     .back-to-top-btn:hover,
     a.back-to-top-btn:hover,
     #back-to-top:hover {
@@ -5371,9 +6281,18 @@ input, textarea, select, [contenteditable="true"] {
         color: #ffffff !important;
         box-shadow: none !important;
     }
-    .sidebar-share-btn:hover {
+    .sidebar-share-btn:hover,
+    .sidebar-share-btn:hover i,
+    .sidebar-share-btn:hover::after {
         transform: none !important;
         box-shadow: none !important;
+    }
+    .archive-toggle-btn:hover {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+    .mobile-quick-index-btn:hover {
+        transform: none !important;
     }
 
     /* 5. Inline Text Links on Mobile: Maintain clean gold without sticky white blowout */

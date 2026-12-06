@@ -295,7 +295,7 @@ function updateCinematicPhysics(now) {
 
 // ======== CARD GLOW & LIFT EFFECT (GPU-Accelerated Smooth Hover) ========
 function initCardGlow() {
-    if (window.matchMedia("(hover: none)").matches) return; // Ignore on touch
+    if (window.matchMedia("(hover: none), (pointer: coarse)").matches || window.innerWidth <= 900) return; // Strictly desktop only
 
     const cards = document.querySelectorAll(CARD_SELECTOR);
     cards.forEach(card => {
@@ -395,7 +395,7 @@ function initMuseumDisplay() {
 
     museumItems.forEach(item => {
         item.addEventListener('mouseenter', () => {
-            if (window.innerWidth < 900) return; // Don't run on mobile
+            if (window.innerWidth <= 900 || window.matchMedia("(hover: none), (pointer: coarse)").matches) return; // Don't run on mobile/touch
 
             // Clear any pending switch to prevent rapid snapping
             clearTimeout(hoverTimeout);
@@ -439,41 +439,6 @@ function initMuseumDisplay() {
     stageContent.style.boxShadow = `0 14px 40px rgba(0, 0, 0, 0.75), 0 0 25px ${contentData[initialCategory].color}25`;
 }
 
-// ======== SUBSCRIBE SCROLL & FOCUS ========
-function initSubscribeScroll() {
-    const subscribeBtns = document.querySelectorAll('.subscribe-btn, .mobile-subscribe-btn, .sign-in-btn, .mobile-sign-in-btn');
-    
-    subscribeBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            
-            // 1. Check for Homepage Subscribe Section
-            const homeSubscribeSection = document.getElementById('subscribe-engine');
-            const homeInput = document.querySelector('#silent-subscribe-form input[name="field_1"]') || document.querySelector('#silent-subscribe-form input[type="email"]');
-            
-            // 2. Check for Footer (Fallback for other pages)
-            const footer = document.getElementById('footer');
-            const footerInput = document.querySelector('.footer-subscribe-form input[type="email"]');
-
-            if (homeSubscribeSection && homeInput) {
-                // Homepage: Scroll to the dedicated center card
-                homeSubscribeSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                setTimeout(() => homeInput.focus({ preventScroll: true }), 500);
-            } else if (footer && footerInput) {
-                // Other Pages: Scroll to footer
-                footer.scrollIntoView({ behavior: 'smooth' });
-                setTimeout(() => footerInput.focus({ preventScroll: true }), 500);
-            }
-            
-            // Close mobile menu if it's open after clicking subscribe
-            const mobileMenu = document.getElementById("mobileMenu");
-            if (mobileMenu && mobileMenu.style.display === "flex") {
-                mobileMenu.style.display = "none";
-            }
-        });
-    });
-}
-
 // Immediately compute initial celestial coordinates & physics on script load (prevents any visual flash)
 updateCinematicPhysics(performance.now());
 
@@ -488,7 +453,6 @@ document.addEventListener("DOMContentLoaded", () => {
     initMuseumDisplay(); // Initialize Museum Display
     initMobileJumpStrip(); // Initialize Mobile Category Jump Strip
     initSubscribeForm(); // Initialize Homepage Subscribe
-    initSubscribeScroll(); // Initialize Subscribe Scroll & Focus
     setupArchiveComingSoon(); // Initialize Selective Archive Toggle
 
     // Global intercept for '#' links to prevent jumping to top
@@ -523,11 +487,93 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-// ========== CONTENT PROTECTION ==========
-// Deters casual highlight-and-copy behavior
+// ========== CONTENT PROTECTION & TOUCH INTERACTION FIX ==========
+// 1. Context Menu Handling:
+// Protect literary works while allowing native copy menu on policy/legal pages and form inputs
 document.addEventListener('contextmenu', function(e) {
+    if (e.target.closest('.policy-card, .policy-text, .policy-section, .legal-hub-container, body.legal-page, body.policy-page, input, textarea, [contenteditable="true"]')) {
+        return; // Allow native context menu / copy menu on policy and legal pages
+    }
     e.preventDefault();
 });
+
+// 2. Strict Selection Protection for Literary Works (Essays, Poems, Fiction):
+document.addEventListener('selectstart', function(e) {
+    // Only allow selection on Policy & Legal pages and interactive inputs
+    if (e.target.closest('.policy-card, .policy-text, .policy-section, .legal-hub-container, body.legal-page, body.policy-page, input, textarea, [contenteditable="true"]')) {
+        return true;
+    }
+    // Block selection everywhere else (essays, poems, fiction, cards, homepage)
+    e.preventDefault();
+    return false;
+});
+
+document.addEventListener('copy', function(e) {
+    // Allow copy on policy/legal text and form inputs only
+    if (e.target.closest('.policy-card, .policy-text, .policy-section, .legal-hub-container, body.legal-page, body.policy-page, input, textarea, [contenteditable="true"]')) {
+        return;
+    }
+    // Block copy on literary pieces
+    const sel = window.getSelection();
+    if (sel && sel.toString().trim().length > 0) {
+        e.preventDefault();
+    }
+});
+
+// 3. Mobile Single-Tap Word Selection Prevention (Preserving Long-Press Selection):
+// Tapping a word on policy/patronage pages deselects it, while holding (long press >= 350ms) preserves selection handles
+(function initTouchSelectionFix() {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartTime = 0;
+    let isTouchActive = false;
+
+    document.addEventListener('touchstart', function(e) {
+        if (e.touches && e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            touchStartTime = Date.now();
+            isTouchActive = true;
+        }
+    }, { passive: true });
+
+    document.addEventListener('touchend', function(e) {
+        if (!isTouchActive) return;
+        isTouchActive = false;
+
+        const touchDuration = Date.now() - touchStartTime;
+        let deltaX = 0;
+        let deltaY = 0;
+        if (e.changedTouches && e.changedTouches.length > 0) {
+            deltaX = Math.abs(e.changedTouches[0].clientX - touchStartX);
+            deltaY = Math.abs(e.changedTouches[0].clientY - touchStartY);
+        }
+
+        // Quick single tap: duration < 350ms and finger barely moved (< 10px)
+        if (touchDuration < 350 && deltaX < 10 && deltaY < 10) {
+            // Never interfere with form inputs, textareas, or buttons
+            if (e.target.closest('input, textarea, [contenteditable="true"], select, a, button')) {
+                return;
+            }
+
+            // If a quick single tap caused a word to be highlighted/selected on mobile, deselect it
+            setTimeout(function() {
+                const sel = window.getSelection();
+                if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) {
+                    sel.removeAllRanges();
+                }
+            }, 10);
+            setTimeout(function() {
+                const sel = window.getSelection();
+                if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) {
+                    sel.removeAllRanges();
+                }
+            }, 50);
+        }
+        // If duration >= 350ms, the user held down their finger (long press).
+        // Standard mobile long-press selection is completely preserved!
+    }, { passive: true });
+})();
 
 // ======== ARCHIVE COMING SOON TOGGLE ========
 function setupArchiveComingSoon() {
@@ -740,79 +786,64 @@ function initMobileJumpStrip() {
     });
 }
 
-// ======== HOMEPAGE SUBSCRIBE ENGINE ========
+// ======== NEWSLETTER SUBSCRIBE FORM (EmailOctopus) ========
 function initSubscribeForm() {
     const forms = document.querySelectorAll('form[target="hidden_iframe"]');
-    
+
     forms.forEach(form => {
         let interactionTime = 0;
-        
+
         const markInteraction = (e) => {
-            // Hardware Check: If the interaction was generated by a script, ignore it
             if (e && e.isTrusted === false) return;
 
             if (interactionTime === 0) {
                 interactionTime = Date.now();
-                // Inject the action attribute so the form knows where to submit
                 if (!form.getAttribute('action') && form.dataset.action) {
                     form.setAttribute('action', form.dataset.action);
                 }
             }
         };
 
-        // Detect real human interactions (mouse movement, tapping, typing)
         form.addEventListener('focusin', markInteraction);
         form.addEventListener('input', markInteraction);
         form.addEventListener('mouseenter', markInteraction);
-        form.addEventListener('touchstart', markInteraction, {passive: true});
+        form.addEventListener('touchstart', markInteraction, { passive: true });
 
         form.addEventListener('submit', (e) => {
             const botTrap = form.querySelector('input[name="b_name"]');
-            
-            // 1. Honeypot check (field is filled)
-            // 2. Interaction check (never interacted)
-            // 3. Hardware check (ensures the submission was triggered by physical human hardware)
             const isBot = (botTrap && botTrap.value !== "") || (interactionTime === 0) || (e.isTrusted === false);
 
             if (isBot) {
-                e.preventDefault(); // Stop submission to EmailOctopus
-                // We DO NOT return here. We let the UI pretend it succeeded to fool the bot!
+                e.preventDefault();
             } else {
-                // Safety check for human
                 if (!form.getAttribute('action') && form.dataset.action) {
                     form.setAttribute('action', form.dataset.action);
                 }
             }
-            
-            // 1. Button Text Swap (Premium Feel)
-            const btn = form.querySelector('button[type="submit"]');
-            if (btn) btn.innerHTML = "Signing In...";
 
-            // 2. Cinematic Fade Out (Delayed)
+            const btn = form.querySelector('button[type="submit"]');
+            if (btn) btn.innerHTML = "Joining...";
+
             setTimeout(() => {
                 form.style.transition = 'opacity 0.4s ease';
                 form.style.opacity = '0';
 
-                // 3. Wait for fade out, then swap
                 setTimeout(() => {
                     form.style.display = 'none';
-                    form.reset(); // Clear the email input field for UX
-                    
+                    form.reset();
+
                     const successMessage = form.nextElementSibling;
                     if (successMessage) {
                         const isFooter = form.classList.contains('footer-subscribe-form');
                         successMessage.style.display = isFooter ? 'block' : 'flex';
-                        
-                        // Prepare for Fade In
+
                         successMessage.style.opacity = '0';
                         successMessage.style.transition = 'opacity 0.8s ease';
                         successMessage.style.position = 'relative';
                         successMessage.style.transform = 'scale(1)';
-                        
-                        // Force Reflow
+
                         void successMessage.offsetWidth;
-                        
-                        // Execute Fade In
+
                         successMessage.style.opacity = '1';
                     }
                 }, 400);

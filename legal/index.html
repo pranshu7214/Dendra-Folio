@@ -79,7 +79,8 @@
       </div>
 
       <div class="tier-right">
-        <a class="subscribe-btn sign-in-btn">Sign In</a>
+        <a href="../support-us/" class="nav-support-link">Support Us</a>
+        <a href="/auth/" class="sign-in-btn">Sign In</a>
       </div>
 
       <!-- Mobile Elements -->
@@ -101,7 +102,7 @@
       <a href="../essays/">Essays</a>
       <a href="../poems/">Poems</a>
       <a href="../fiction/">Fiction</a>
-      <a class="mobile-subscribe-btn mobile-sign-in-btn">Sign In</a>
+      <a href="/auth/" class="mobile-sign-in-btn">Sign In</a>
   </div>
 
   <main>
@@ -186,58 +187,41 @@
       </article>
     </div>
   </main>
-
-  <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
     <footer id="footer" class="footer-grid-layout">
-      <div class="footer-grid-container">
-        
-        <!-- Left: The Dispatch -->
-        <div class="footer-catch">
-          <p>Step inside. I'll leave my new words directly on your desk.</p>
-          <form class="footer-subscribe-form" data-action="https://eocampaign1.com/form/a530cd3a-1aba-11f1-a0cc-abf3cee050cb" method="POST" target="hidden_iframe">
-            <input type="text" name="b_name" class="bot-trap" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px; opacity:0; z-index:-1;">
-            <div class="footer-form-inputs">
-              <div class="footer-name-row">
-                <input type="text" name="field_1" placeholder="First Name..." aria-label="First Name" autocomplete="given-name" required>
-                <input type="text" name="field_2" placeholder="Last Name..." aria-label="Last Name" autocomplete="family-name">
-              </div>
-              <div class="footer-email-row">
-                <input type="email" name="field_0" placeholder="Your email address..." aria-label="Email Address" autocomplete="email" required>
-                <button type="submit">Sign In <span class="btn-arrow">&rarr;</span></button>
-              </div>
-            </div>
-          </form>
-          <div class="footer-success-message" style="display: none;">
-            <p>"The door is unlocked. A seat is saved for you."</p>
-          </div>
+      <!-- Crown Header: The Sanctuary & Quote -->
+      <div class="footer-crown">
+        <span class="footer-crown-eyebrow">✦ The Sanctuary</span>
+        <p class="footer-crown-quote">"Silence is the first threshold of wisdom."</p>
+        <div class="footer-crown-divider" aria-hidden="true">
+          <span class="crown-line"></span>
+          <span class="crown-emblem">✦</span>
+          <span class="crown-line"></span>
+        </div>
+      </div>
+
+      <!-- Tier 1: Two-Wing Directory Split -->
+      <div class="footer-c-directory">
+        <!-- Left Wing: Reader Sanctuary Links -->
+        <div class="footer-c-wing left">
+          <ul class="footer-sanctuary-links">
+            <li><a href="/auth/"><span>✦</span> Reader Account &amp; Library</a></li>
+            <li><a href="../#dispatchNavCard"><span>✦</span> Join Newsletter &amp; Dispatch</a></li>
+            <li><a href="../support-us/"><span>✦</span> Patron Circle &amp; Support</a></li>
+            <li><a href="../write-for-us/"><span>✦</span> Submissions &amp; Pitches</a></li>
+          </ul>
         </div>
 
-        <!-- Center: Quote, Copyright, Legal Links -->
-        <div class="footer-center">
-          <p class="footer-quote">"The ultimate goal is to be free."</p>
-          <p class="copyright">© 2026 Dendra Folio. All rights reserved.</p>
-          <div class="footer-legal-links">
-            <a href="../editorial-policy/">Editorial Policy</a>
-            <span class="legal-dot">·</span>
-            <a href="../ai-policy/">AI Policy</a>
-            <span class="legal-dot">·</span>
-            <a href="../privacy-policy/">Privacy Policy</a>
-            <span class="legal-dot">·</span>
-            <a href="../terms-of-use/">Terms of Use</a>
-          </div>
-        </div>
+        <!-- Vertical Celestial Divider -->
+        <div class="footer-c-divider" aria-hidden="true"></div>
 
-        <!-- Right: Navigation Rows & Socials -->
-        <div class="footer-right">
+        <!-- Right Wing: The Folio Archive & Socials -->
+        <div class="footer-c-wing right">
           <div class="footer-nav-row">
             <a href="../essays/">Essays</a>
             <span class="nav-dot">·</span>
             <a href="../poems/">Poems</a>
             <span class="nav-dot">·</span>
             <a href="../fiction/">Fiction</a>
-          </div>
-          <div class="footer-nav-row footer-nav-secondary">
-            <a href="../support-us/">Support Us</a>
             <span class="nav-dot">·</span>
             <a href="../about/">About</a>
           </div>
@@ -248,10 +232,28 @@
             <a href="mailto:hello@dendrafolio.com" target="_blank" rel="noopener noreferrer" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
           </div>
         </div>
+      </div>
 
+      <!-- Hairline Baseline Divider -->
+      <div class="footer-c-baseline-divider" aria-hidden="true"></div>
+
+      <!-- Tier 2: Legal Baseline Row (Centered Stack) -->
+      <div class="footer-c-baseline">
+        <p class="copyright">© 2026 Dendra Folio. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="../editorial-policy/">Editorial Policy</a>
+          <span class="legal-dot">·</span>
+          <a href="../ai-policy/">AI Policy</a>
+          <span class="legal-dot">·</span>
+          <a href="../privacy-policy/">Privacy Policy</a>
+          <span class="legal-dot">·</span>
+          <a href="../terms-of-use/">Terms of Use</a>
+        </div>
       </div>
     </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
   <script src="../script.js"></script>
 </body>
 </html>
